@@ -1,0 +1,627 @@
+{
+ "manifest_version": "1.0",
+ "package": "enigma_engine biokernel",
+ "package_version": "1.3.0",
+ "generated_at_utc": "2026-12-06T02:36:21Z",
+ "notice": "Simulation for teaching and research planning. Simulated-tier activities are model output, not measurements. No wet-lab protocol, reagent or dose is given.",
+ "schemas": {
+  "nuclease_sequence_activity": {
+   "module": "biokernel.py",
+   "record": "SequenceActivityRecord",
+   "scale": "relative_activity",
+   "units": "unitless 0-1",
+   "direction": "higher_is_better"
+  },
+  "off_target": {
+   "module": "biodata.py",
+   "record": "OffTargetRecord",
+   "scale": "relative_activity",
+   "units": "unitless 0-1",
+   "direction": "higher_is_better",
+   "curated_tier": "empty_by_design",
+   "reason": "No curated off-target tier. Genuine off-target calls come from GUIDE-seq, CIRCLE-seq or similar assays, and none of the source papers supplies a call set here. The curated nuclease table contributes seed lengths only. Load real calls as a supplied tier; do not treat simulated mismatch scores as off-target predictions."
+  },
+  "base_edit": {
+   "module": "biodata.py",
+   "record": "BaseEditRecord",
+   "scale": "edit_fraction",
+   "units": "fraction",
+   "direction": "higher_is_better",
+   "window_protospacer_positions": [
+    4,
+    8
+   ]
+  },
+  "prime_edit": {
+   "module": "biodata.py",
+   "record": "PrimeEditRecord",
+   "scale": "edit_fraction",
+   "units": "fraction",
+   "direction": "higher_is_better",
+   "curated_tier": "empty_by_design",
+   "reason": "No curated prime-editing efficiencies. Zheng et al. 2024 describe PE2 as a nickase fused to an engineered reverse transcriptase, reporting roughly a 3-fold gain over PE1, and PE3 as PE2 plus a second nicking sgRNA. Those are architecture facts, carried in PRIME_EDITOR_SYSTEMS. A 3-fold ratio is not an efficiency, so no activity value is invented from it."
+  },
+  "detection": {
+   "module": "biodata.py",
+   "record": "DetectionRecord",
+   "scale": "log10_molar_lod",
+   "units": "log10 M",
+   "direction": "lower_is_better",
+   "curated_tier": "six_reported_limits_of_detection"
+  }
+ },
+ "scales": {
+  "relative_activity": {
+   "label": "relative activity",
+   "units": "unitless",
+   "lo": 0.0,
+   "hi": 1.0,
+   "direction": "higher_is_better"
+  },
+  "edit_fraction": {
+   "label": "edited read fraction",
+   "units": "fraction",
+   "lo": 0.0,
+   "hi": 1.0,
+   "direction": "higher_is_better"
+  },
+  "log10_molar_lod": {
+   "label": "limit of detection",
+   "units": "log10 M",
+   "lo": -20.0,
+   "hi": 0.0,
+   "direction": "lower_is_better"
+  }
+ },
+ "scale_policy": "Collections on different scales are never pooled. DatasetRegistry.assert_comparable() raises instead.",
+ "tier_weights": {
+  "curated": 8.0,
+  "supplied": 4.0,
+  "simulated": 1.0
+ },
+ "tier_policy": "curated = transcribed from a paper; supplied = the operator's own data; simulated = engine output. A number is reported with the tier it came from.",
+ "registry": {
+  "off_target": {
+   "n": 1000,
+   "scale": "relative_activity",
+   "note": "No curated off-target tier. Genuine off-target calls come from GUIDE-seq, CIRCLE-seq or similar assays, and none of the source papers supplies a call set here. The curated nuclease table contributes seed lengths only. Load real calls as a supplied tier; do not treat simulated mismatch scores as off-target predictions.",
+   "tiers": {
+    "simulated": 1000
+   },
+   "sources": [
+    "simulated:seed_weighted_penalty"
+   ],
+   "value_range": [
+    0.0,
+    1.0
+   ],
+   "direction": "higher_is_better"
+  },
+  "base_edit": {
+   "n": 823,
+   "scale": "edit_fraction",
+   "note": "",
+   "tiers": {
+    "curated": 23,
+    "simulated": 800
+   },
+   "sources": [
+    "simulated:window_profile",
+    "zheng2024:s41392-024-01750-2"
+   ],
+   "value_range": [
+    0.0,
+    1.0
+   ],
+   "direction": "higher_is_better"
+  },
+  "prime_edit": {
+   "n": 0,
+   "scale": null,
+   "note": "No curated prime-editing efficiencies. Zheng et al. 2024 describe PE2 as a nickase fused to an engineered reverse transcriptase, reporting roughly a 3-fold gain over PE1, and PE3 as PE2 plus a second nicking sgRNA. Those are architecture facts, carried in PRIME_EDITOR_SYSTEMS. A 3-fold ratio is not an efficiency, so no activity value is invented from it."
+  },
+  "detection": {
+   "n": 6,
+   "scale": "log10_molar_lod",
+   "note": "",
+   "tiers": {
+    "curated": 6
+   },
+   "sources": [
+    "yin2026:s41467-026-79722-z"
+   ],
+   "value_range": [
+    -19.0,
+    -11.0
+   ],
+   "direction": "lower_is_better"
+  },
+  "notice": "Simulation for teaching and research planning. Simulated-tier activities are model output, not measurements. No wet-lab protocol, reagent or dose is given."
+ },
+ "registry_counts": {
+  "off_target": {
+   "curated": 0,
+   "simulated": 1000,
+   "supplied": 0
+  },
+  "base_edit": {
+   "curated": 23,
+   "simulated": 800,
+   "supplied": 0
+  },
+  "prime_edit": {
+   "curated": 0,
+   "simulated": 0,
+   "supplied": 0
+  },
+  "detection": {
+   "curated": 6,
+   "simulated": 0,
+   "supplied": 0
+  }
+ },
+ "registry_empty_by_design": {
+  "prime_edit": "No curated prime-editing efficiencies. Zheng et al. 2024 describe PE2 as a nickase fused to an engineered reverse transcriptase, reporting roughly a 3-fold gain over PE1, and PE3 as PE2 plus a second nicking sgRNA. Those are architecture facts, carried in PRIME_EDITOR_SYSTEMS. A 3-fold ratio is not an efficiency, so no activity value is invented from it."
+ },
+ "hybrid_dataset": {
+  "counts": {
+   "curated": 36,
+   "simulated": 2000,
+   "supplied": 0
+  },
+  "provenance": {
+   "curated": {
+    "n": 36,
+    "sources": [
+     "cheng2026:s41467-026-79035-1"
+    ],
+    "mean_activity": 0.4488888888888889,
+    "pam_families": [
+     "NNAA",
+     "NNAC",
+     "NNAG",
+     "NNAT"
+    ]
+   },
+   "simulated": {
+    "n": 2000,
+    "sources": [
+     "simulated:fallback"
+    ],
+    "mean_activity": 0.6582917398661909,
+    "pam_families": [
+     "NNAA",
+     "NNAC",
+     "NNAG",
+     "NNAT"
+    ]
+   }
+  },
+  "curated_conditioning": false
+ },
+ "spaces": {
+  "5nnk_protein": {
+   "cells": "3200000",
+   "cells_sci": "3.2000E+06",
+   "slots": 5,
+   "addressable": true,
+   "enumerable": true,
+   "hamming_ball_r1": "96",
+   "hamming_ball_r3": "72296"
+  },
+  "5nnk_dna": {
+   "cells": "33554432",
+   "cells_sci": "3.3554E+07",
+   "slots": 5,
+   "addressable": true,
+   "enumerable": true,
+   "hamming_ball_r1": "156",
+   "hamming_ball_r3": "307676"
+  },
+  "5nnk_protein_x_pam": {
+   "cells": "12800000",
+   "cells_sci": "1.2800E+07",
+   "slots": 6,
+   "addressable": true,
+   "enumerable": true,
+   "hamming_ball_r1": "99",
+   "hamming_ball_r3": "83414"
+  },
+  "variant_x_pam_x_protospacer": {
+   "cells": "14073748835532800000",
+   "cells_sci": "1.4074E+19",
+   "slots": 26,
+   "addressable": true,
+   "enumerable": false,
+   "hamming_ball_r1": "159",
+   "hamming_ball_r3": "523124"
+  },
+  "extended_33pos_33state": {
+   "cells": "129110040087761027839616029934664535539337183380513",
+   "cells_sci": "1.2911E+50",
+   "slots": 33,
+   "addressable": true,
+   "enumerable": false,
+   "hamming_ball_r1": "1057",
+   "hamming_ball_r3": "179323937"
+  }
+ },
+ "space_policy": "Cardinality is not coverage. Spaces are addressed, never stored. CoverageLedger reports the true fraction scored.",
+ "circumference": {
+  "name": "enigma-biokernel-circumference-v1",
+  "kinds": {
+   "amplification": [
+    "none",
+    "RPA",
+    "RT-RPA",
+    "autocatalytic"
+   ],
+   "analyte_class": [
+    "ssDNA",
+    "dsDNA",
+    "RNA",
+    "miRNA"
+   ],
+   "assay_readout": [
+    "fluorescence",
+    "lateral_flow"
+   ],
+   "assembly": [
+    "GRCh38"
+   ],
+   "editor_class": [
+    "CBE",
+    "ABE",
+    "CGBE"
+   ],
+   "gene_symbol": [
+    "TERT",
+    "CDKN2A",
+    "TP53",
+    "SIRT1",
+    "FOXO3",
+    "LMNA",
+    "ATM",
+    "MTOR",
+    "KL",
+    "IGF1R",
+    "NFE2L2",
+    "PRKAA1"
+   ],
+   "library_design": [
+    "5NNK",
+    "extended-33-state"
+   ],
+   "literature_subject": [
+    "sequence display",
+    "slugcas9",
+    "nnan pam",
+    "pam engineering",
+    "protein language model",
+    "directed evolution",
+    "genome editing",
+    "base editing",
+    "prime editing",
+    "editing window",
+    "guide rna design",
+    "off-target prediction",
+    "nucleic acid detection",
+    "split sgrna",
+    "trans-cleavage",
+    "pam-independent",
+    "limit of detection",
+    "sequence model",
+    "linear recurrent unit",
+    "state space model"
+   ],
+   "metric": [
+    "spearman",
+    "pearson",
+    "p_at_k",
+    "ndcg_at_k",
+    "lod"
+   ],
+   "model_family": [
+    "CNN",
+    "RNN",
+    "LSTM",
+    "BiLSTM",
+    "XGBoost",
+    "pLM-MLP",
+    "LRU"
+   ],
+   "nuclease": [
+    "SpCas9",
+    "SpCas9-VQR",
+    "SaCas9",
+    "AsCas12a",
+    "SCas9",
+    "SlugCas9-WT",
+    "SlugCas9-SWEAR",
+    "SlugCas9-GWQRR",
+    "SlugCas9-VGRTR",
+    "SlugCas9-GRRCR",
+    "SlugCas9-ADRRK",
+    "SlugCas9-SDRTR",
+    "SlugCas9-SQRTR",
+    "SlugCas9-ADRTR",
+    "SlugCas9-NWMKW",
+    "SlugCas9-NGQRR"
+   ],
+   "organism_sequence_source": [
+    "homo_sapiens"
+   ],
+   "pam_family": [
+    "NNAA",
+    "NNAT",
+    "NNAC",
+    "NNAG",
+    "NNGG",
+    "NGG",
+    "NGA",
+    "TTTV",
+    "other"
+   ],
+   "prime_editor": [
+    "PE1",
+    "PE2",
+    "PE3"
+   ]
+  },
+  "counts": {
+   "amplification": 4,
+   "analyte_class": 4,
+   "assay_readout": 2,
+   "assembly": 1,
+   "editor_class": 3,
+   "gene_symbol": 12,
+   "library_design": 2,
+   "literature_subject": 20,
+   "metric": 5,
+   "model_family": 7,
+   "nuclease": 16,
+   "organism_sequence_source": 1,
+   "pam_family": 9,
+   "prime_editor": 3
+  },
+  "kind_sources": {
+   "amplification": "yin2026:s41467-026-79722-z",
+   "analyte_class": "yin2026:s41467-026-79722-z",
+   "assay_readout": "yin2026:s41467-026-79722-z",
+   "assembly": "Ensembl GRCh38, as returned by the gene-lookup skill",
+   "editor_class": "zheng2024:s41392-024-01750-2",
+   "gene_symbol": "engine curation (hallmark targets), not from the source papers",
+   "library_design": "cheng2026:s41467-026-79035-1; the 33-state extension is the engine's own",
+   "literature_subject": "the catalog's own subject headings, so the frontier stays inside ground the papers cover",
+   "metric": "cheng2026:s41467-026-79035-1, yin2026:s41467-026-79722-z",
+   "model_family": "kim2025:s12276-025-01462-9, orvieto2023:arXiv-2303.06349",
+   "nuclease": "cheng2026:s41467-026-79035-1, zheng2024:s41392-024-01750-2, yin2026:s41467-026-79722-z",
+   "organism_sequence_source": "engine curation; only human sequence was retrieved",
+   "pam_family": "cheng2026:s41467-026-79035-1, zheng2024:s41392-024-01750-2",
+   "prime_editor": "zheng2024:s41392-024-01750-2"
+  },
+  "undeclared_kinds": [],
+  "excluded": {
+   "wet_lab_protocol": "protocols, reagents and doses are out of scope by engine policy, not by absence from the papers",
+   "clinical_dosing": "no dose, schedule or administration route is in scope",
+   "delivery_vehicle": "AAV, LNP and viral delivery are discussed in the reviews but nothing about them is encoded here",
+   "patient_data": "no identifiable or clinical record is ever in scope",
+   "non_human_genome": "only GRCh38 human sequence was retrieved; other organisms are reachable but not declared"
+  },
+  "sources": [
+   "cheng2026:s41467-026-79035-1",
+   "zheng2024:s41392-024-01750-2",
+   "kim2025:s12276-025-01462-9",
+   "yin2026:s41467-026-79722-z",
+   "orvieto2023:arXiv-2303.06349"
+  ]
+ },
+ "atlas": {
+  "lexicon_terms": 25,
+  "lexicon_kinds": [
+   "concept",
+   "editor",
+   "method",
+   "metric",
+   "nuclease",
+   "pam_family"
+  ],
+  "almanac_constants": 23,
+  "almanac_by_kind": {
+   "reported": [
+    "base_edit.pam_positions",
+    "base_edit.window",
+    "detection.dsdna_rpa_lod",
+    "detection.mir21_autocatalytic_lod",
+    "detection.mir21_direct_lod",
+    "detection.sars2_rtrpa_lod",
+    "detection.ssdna_lod",
+    "lru.r_max",
+    "lru.r_min",
+    "plm.ensemble_members",
+    "plm.models",
+    "prime_edit.pe2_gain_over_pe1",
+    "slugcas9.library_positions",
+    "slugcas9.pam_families",
+    "slugcas9.variants_scored"
+   ],
+   "structural": [
+    "nnk.codons",
+    "nnk.stop_codons"
+   ],
+   "derived": [
+    "space.5nnk_dna",
+    "space.5nnk_protein",
+    "space.extended_33x33",
+    "space.protospacer_20nt"
+   ],
+   "engine_default": [
+    "kernel.default_alpha",
+    "kernel.default_state_dim"
+   ]
+  },
+  "catalog_works": {
+   "cheng2026:s41467-026-79035-1": {
+    "citation": "Cheng, Zheng, Ding et al. (2026) Nature Communications. doi:10.1038/s41467-026-79035-1",
+    "peer_reviewed": true,
+    "taken": [
+     "5NNK library positions 984/985/990/1012/1016",
+     "the four NNAN PAM families",
+     "nine named variants and their reported PAM preferences",
+     "Spearman / Pearson / P@K / NDCG@K metric quartet",
+     "five-model ensembling"
+    ]
+   },
+   "kim2025:s12276-025-01462-9": {
+    "citation": "Kim, Go, Kang et al. (2025) Experimental & Molecular Medicine. doi:10.1038/s12276-025-01462-9",
+    "peer_reviewed": true,
+    "taken": [
+     "the model families used for guide efficiency and off-target prediction",
+     "that CFD needs a published mismatch matrix, which is not bundled here",
+     "the rationale for a recurrent core with a swappable readout"
+    ]
+   },
+   "orvieto2023:arXiv-2303.06349": {
+    "citation": "Orvieto, Smith, Gu et al. (2023) arXiv preprint. doi:10.48550/arXiv.2303.06349",
+    "peer_reviewed": false,
+    "taken": [
+     "the LRU: diagonal complex recurrence",
+     "exponential parameterization for structural stability",
+     "ring initialization with r_min 0.4 and r_max 0.9",
+     "gamma normalization of the forward pass"
+    ]
+   },
+   "yin2026:s41467-026-79722-z": {
+    "citation": "Yin, Xu, Xia et al. (2026) Nature Communications. doi:10.1038/s41467-026-79722-z",
+    "peer_reviewed": true,
+    "taken": [
+     "six reported limits of detection, 10 pM down to 0.1 aM",
+     "the scaffold / spacer module split",
+     "that lambda exonuclease makes dsDNA detection PAM-independent"
+    ]
+   },
+   "zheng2024:s41392-024-01750-2": {
+    "citation": "Zheng, Li, Zhou et al. (2024) Signal Transduction and Targeted Therapy. doi:10.1038/s41392-024-01750-2",
+    "peer_reviewed": true,
+    "taken": [
+     "base-editing activity window, protospacer positions 4-8",
+     "PAM at protospacer positions 21-23",
+     "SpCas9 NGG, SaCas9 NNGRRT, AsCas12a TTTV",
+     "CBE / ABE / CGBE editor classes",
+     "PE1 / PE2 / PE3 architectures"
+    ]
+   }
+  }
+ },
+ "ingestion": {
+  "status": {
+   "ledger": "/home/claude/enigma-biokernel/ledger/ingest.jsonl",
+   "ledger_bytes": 45131,
+   "unique_items": 12,
+   "ledger_counts": {
+    "item": 12,
+    "refused": 0,
+    "failed": 0
+   },
+   "completed_runs": 1,
+   "last_run": {
+    "at": 1796493988.8182225,
+    "duplicates": 0,
+    "failed": 0,
+    "ingested": 12,
+    "refused": 0,
+    "remaining": 0,
+    "run_id": "66f2b374b06c",
+    "stopped_because": "completed",
+    "type": "run_end"
+   },
+   "pending": 0,
+   "adapters": [],
+   "circumference": "enigma-biokernel-circumference-v1",
+   "enforcing_circumference": true,
+   "notice": "Simulation for teaching and research planning. Simulated-tier activities are model output, not measurements. No wet-lab protocol, reagent or dose is given."
+  },
+  "sequence_lengths_bp": {
+   "TERT": 3399,
+   "CDKN2A": 471,
+   "TP53": 1182,
+   "SIRT1": 2244,
+   "FOXO3": 2022,
+   "LMNA": 1995,
+   "ATM": 9171,
+   "MTOR": 7650,
+   "KL": 3039,
+   "IGF1R": 4104,
+   "NFE2L2": 1818,
+   "PRKAA1": 1680
+  },
+  "total_real_bp": 38775,
+  "growing_frontier": "literature_subject",
+  "static_frontier": "gene_symbol (idempotent; re-running ingests nothing)",
+  "ledger_policy": "append-only JSON Lines; never edited, truncated or reordered. The copy in this repo is a snapshot."
+ },
+ "assets": {
+  "hallmark_cds_grch38.fasta": {
+   "bytes": 40622,
+   "sha256": "4664cbca515e3e14650e3603590a0302f4e17e5ba6ab627c5e4ae71c029afdbf"
+  },
+  "hallmark_cds_grch38.gb": {
+   "bytes": 66951,
+   "sha256": "6f0c440f3a03754f4cd0d5abcb1b04857e49627a7be00cb549b038f84bd29d51"
+  },
+  "hallmark_gene_index.csv": {
+   "bytes": 1422,
+   "sha256": "dce4f11b4a729e95a1ba3de658a096496e9b76788e7de83f838d5a23ff4a3768"
+  },
+  "nuclease_pam.csv": {
+   "bytes": 1163,
+   "sha256": "6f2fd550de1408ad7b6f0a3d5ff721cbb1dcd1d008a398075b1d9a79a0d2c966"
+  }
+ },
+ "tests": {
+  "passed": true,
+  "summary": "173 passed"
+ },
+ "open_seams": [
+  "biokernel._engine_guide_score probes crispr.score_guide then crispr.guide_score; add your scorer's name to that tuple to use it.",
+  "lateral.py and the HUD are untouched: rank_candidates, member_spread, Lexicon.define and Circumference.check are the natural hooks.",
+  "12 CDS is not a genome: these sequences are design substrate, not a specificity search."
+ ],
+ "evaluation_protocol": {
+  "split": "8:1:1 train/validation/test, group-disjoint",
+  "split_source": "cheng2026:s41467-026-79035-1 (refined 5NNK dataset ratio)",
+  "metric_curves": "P@K and NDCG@K across K = 1..200, overall and per PAM family",
+  "metric_source": "cheng2026:s41467-026-79035-1 (NDCG K 1-200; Precision@K top 200)",
+  "tuning": "hyperparameters chosen on validation only; test touched once",
+  "measured": {
+   "rows": 3636,
+   "train": 2901,
+   "validation": 380,
+   "test": 355,
+   "chosen_state_dim": 64,
+   "chosen_alpha": 10.0,
+   "validation_spearman": 0.7794,
+   "test_spearman": 0.8054,
+   "test_pearson": 0.8247,
+   "p_at_1": 0.0,
+   "p_at_20": 0.5,
+   "p_at_50": 0.68,
+   "p_at_200": 0.87,
+   "ndcg_at_50": 0.913,
+   "ndcg_at_200": 0.927,
+   "per_pam_ndcg_at_50": {
+    "NNAA": 0.906,
+    "NNAC": 0.971,
+    "NNAG": 0.933,
+    "NNAT": 0.926
+   }
+  },
+  "caveat": "P@1 is 0.000 while P@200 is 0.870: the kernel ranks the broad population well and does not reliably identify the single best variant. A single K hides this. If only a few variants can be built, that is the regime that matters."
+ },
+ "supplied_tier_loader": {
+  "function": "biokernel.load_sequence_display_source_data",
+  "purpose": "load the 114,277 measured variants from Cheng et al. Source Data or Supplementary Data 1 as the supplied tier",
+  "status": "ready, file not yet obtained",
+  "note": "the file is not served through PubMed Central's full-text API and the publisher host is not on this account's allowlist; attach the file or allowlist the host. The loader does not guess column names: it reports the columns it found and refuses."
+ }
+}

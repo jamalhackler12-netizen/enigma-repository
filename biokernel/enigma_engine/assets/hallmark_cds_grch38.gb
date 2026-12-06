@@ -1,0 +1,1047 @@
+LOCUS       TERT                    3399 bp    DNA     linear   PRI 06-DEC-2026
+DEFINITION  Homo sapiens TERT coding sequence, canonical transcript
+            ENST00000310581, from Ensembl GRCh38.
+ACCESSION   ENSG00000164362
+VERSION     ENSG00000164362
+DBLINK      Ensembl:ENSG00000164362
+            Ensembl:ENST00000310581
+KEYWORDS    aging hallmark; CDS; canonical transcript.
+SOURCE      Homo sapiens (human)
+  ORGANISM  Homo sapiens
+            Eukaryota; Metazoa; Chordata; Craniata; Vertebrata; Euteleostomi;
+            Mammalia; Eutheria; Euarchontoglires; Primates; Haplorrhini;
+            Catarrhini; Hominidae; Homo.
+COMMENT     Retrieved from Ensembl REST for the Enigma Engine BioKernel.
+            Simulation and research-planning use only. This record carries
+            sequence and provenance; it carries no protocol, reagent or dose.
+FEATURES             Location/Qualifiers
+     source          1..3399
+                     /organism="Homo sapiens"
+                     /db_xref="taxon:9606"
+                     /chromosome="5"
+                     /note="genomic locus
+                     chr5:1253147-1295086 strand - on
+                     GRCh38"
+     CDS             1..3399
+                     /gene="TERT"
+                     /locus_tag="ENSG00000164362"
+                     /codon_start=1
+                     /transl_table=1
+                     /db_xref="Ensembl:ENST00000310581"
+                     /note="GC fraction 0.6608"
+ORIGIN
+        1 atgccgcgcg ctccccgctg ccgagccgtg cgctccctgc tgcgcagcca ctaccgcgag
+       61 gtgctgccgc tggccacgtt cgtgcggcgc ctggggcccc agggctggcg gctggtgcag
+      121 cgcggggacc cggcggcttt ccgcgcgctg gtggcccagt gcctggtgtg cgtgccctgg
+      181 gacgcacggc cgccccccgc cgccccctcc ttccgccagg tgtcctgcct gaaggagctg
+      241 gtggcccgag tgctgcagag gctgtgcgag cgcggcgcga agaacgtgct ggccttcggc
+      301 ttcgcgctgc tggacggggc ccgcgggggc ccccccgagg ccttcaccac cagcgtgcgc
+      361 agctacctgc ccaacacggt gaccgacgca ctgcggggga gcggggcgtg ggggctgctg
+      421 ctgcgccgcg tgggcgacga cgtgctggtt cacctgctgg cacgctgcgc gctctttgtg
+      481 ctggtggctc ccagctgcgc ctaccaggtg tgcgggccgc cgctgtacca gctcggcgct
+      541 gccactcagg cccggccccc gccacacgct agtggacccc gaaggcgtct gggatgcgaa
+      601 cgggcctgga accatagcgt cagggaggcc ggggtccccc tgggcctgcc agccccgggt
+      661 gcgaggaggc gcgggggcag tgccagccga agtctgccgt tgcccaagag gcccaggcgt
+      721 ggcgctgccc ctgagccgga gcggacgccc gttgggcagg ggtcctgggc ccacccgggc
+      781 aggacgcgtg gaccgagtga ccgtggtttc tgtgtggtgt cacctgccag acccgccgaa
+      841 gaagccacct ctttggaggg tgcgctctct ggcacgcgcc actcccaccc atccgtgggc
+      901 cgccagcacc acgcgggccc cccatccaca tcgcggccac cacgtccctg ggacacgcct
+      961 tgtcccccgg tgtacgccga gaccaagcac ttcctctact cctcaggcga caaggagcag
+     1021 ctgcggccct ccttcctact cagctctctg aggcccagcc tgactggcgc tcggaggctc
+     1081 gtggagacca tctttctggg ttccaggccc tggatgccag ggactccccg caggttgccc
+     1141 cgcctgcccc agcgctactg gcaaatgcgg cccctgtttc tggagctgct tgggaaccac
+     1201 gcgcagtgcc cctacggggt gctcctcaag acgcactgcc cgctgcgagc tgcggtcacc
+     1261 ccagcagccg gtgtctgtgc ccgggagaag ccccagggct ctgtggcggc ccccgaggag
+     1321 gaggacacag acccccgtcg cctggtgcag ctgctccgcc agcacagcag cccctggcag
+     1381 gtgtacggct tcgtgcgggc ctgcctgcgc cggctggtgc ccccaggcct ctggggctcc
+     1441 aggcacaacg aacgccgctt cctcaggaac accaagaagt tcatctccct ggggaagcat
+     1501 gccaagctct cgctgcagga gctgacgtgg aagatgagcg tgcgggactg cgcttggctg
+     1561 cgcaggagcc caggggttgg ctgtgttccg gccgcagagc accgtctgcg tgaggagatc
+     1621 ctggccaagt tcctgcactg gctgatgagt gtgtacgtcg tcgagctgct caggtctttc
+     1681 ttttatgtca cggagaccac gtttcaaaag aacaggctct ttttctaccg gaagagtgtc
+     1741 tggagcaagt tgcaaagcat tggaatcaga cagcacttga agagggtgca gctgcgggag
+     1801 ctgtcggaag cagaggtcag gcagcatcgg gaagccaggc ccgccctgct gacgtccaga
+     1861 ctccgcttca tccccaagcc tgacgggctg cggccgattg tgaacatgga ctacgtcgtg
+     1921 ggagccagaa cgttccgcag agaaaagagg gccgagcgtc tcacctcgag ggtgaaggca
+     1981 ctgttcagcg tgctcaacta cgagcgggcg cggcgccccg gcctcctggg cgcctctgtg
+     2041 ctgggcctgg acgatatcca cagggcctgg cgcaccttcg tgctgcgtgt gcgggcccag
+     2101 gacccgccgc ctgagctgta ctttgtcaag gtggatgtga cgggcgcgta cgacaccatc
+     2161 ccccaggaca ggctcacgga ggtcatcgcc agcatcatca aaccccagaa cacgtactgc
+     2221 gtgcgtcggt atgccgtggt ccagaaggcc gcccatgggc acgtccgcaa ggccttcaag
+     2281 agccacgtct ctaccttgac agacctccag ccgtacatgc gacagttcgt ggctcacctg
+     2341 caggagacca gcccgctgag ggatgccgtc gtcatcgagc agagctcctc cctgaatgag
+     2401 gccagcagtg gcctcttcga cgtcttccta cgcttcatgt gccaccacgc cgtgcgcatc
+     2461 aggggcaagt cctacgtcca gtgccagggg atcccgcagg gctccatcct ctccacgctg
+     2521 ctctgcagcc tgtgctacgg cgacatggag aacaagctgt ttgcggggat tcggcgggac
+     2581 gggctgctcc tgcgtttggt ggatgatttc ttgttggtga cacctcacct cacccacgcg
+     2641 aaaaccttcc tcaggaccct ggtccgaggt gtccctgagt atggctgcgt ggtgaacttg
+     2701 cggaagacag tggtgaactt ccctgtagaa gacgaggccc tgggtggcac ggcttttgtt
+     2761 cagatgccgg cccacggcct attcccctgg tgcggcctgc tgctggatac ccggaccctg
+     2821 gaggtgcaga gcgactactc cagctatgcc cggacctcca tcagagccag tctcaccttc
+     2881 aaccgcggct tcaaggctgg gaggaacatg cgtcgcaaac tctttggggt cttgcggctg
+     2941 aagtgtcaca gcctgtttct ggatttgcag gtgaacagcc tccagacggt gtgcaccaac
+     3001 atctacaaga tcctcctgct gcaggcgtac aggtttcacg catgtgtgct gcagctccca
+     3061 tttcatcagc aagtttggaa gaaccccaca tttttcctgc gcgtcatctc tgacacggcc
+     3121 tccctctgct actccatcct gaaagccaag aacgcaggga tgtcgctggg ggccaagggc
+     3181 gccgccggcc ctctgccctc cgaggccgtg cagtggctgt gccaccaagc attcctgctc
+     3241 aagctgactc gacaccgtgt cacctacgtg ccactcctgg ggtcactcag gacagcccag
+     3301 acgcagctga gtcggaagct cccggggacg acgctgactg ccctggaggc cgcagccaac
+     3361 ccggcactgc cctcagactt caagaccatc ctggactga
+//
+LOCUS       CDKN2A                   471 bp    DNA     linear   PRI 06-DEC-2026
+DEFINITION  Homo sapiens CDKN2A coding sequence, canonical transcript
+            ENST00000304494, from Ensembl GRCh38.
+ACCESSION   ENSG00000147889
+VERSION     ENSG00000147889
+DBLINK      Ensembl:ENSG00000147889
+            Ensembl:ENST00000304494
+KEYWORDS    aging hallmark; CDS; canonical transcript.
+SOURCE      Homo sapiens (human)
+  ORGANISM  Homo sapiens
+            Eukaryota; Metazoa; Chordata; Craniata; Vertebrata; Euteleostomi;
+            Mammalia; Eutheria; Euarchontoglires; Primates; Haplorrhini;
+            Catarrhini; Hominidae; Homo.
+COMMENT     Retrieved from Ensembl REST for the Enigma Engine BioKernel.
+            Simulation and research-planning use only. This record carries
+            sequence and provenance; it carries no protocol, reagent or dose.
+FEATURES             Location/Qualifiers
+     source          1..471
+                     /organism="Homo sapiens"
+                     /db_xref="taxon:9606"
+                     /chromosome="9"
+                     /note="genomic locus
+                     chr9:21966924-21995301 strand - on
+                     GRCh38"
+     CDS             1..471
+                     /gene="CDKN2A"
+                     /locus_tag="ENSG00000147889"
+                     /codon_start=1
+                     /transl_table=1
+                     /db_xref="Ensembl:ENST00000304494"
+                     /note="GC fraction 0.7197"
+ORIGIN
+        1 atggagccgg cggcggggag cagcatggag ccttcggctg actggctggc cacggccgcg
+       61 gcccggggtc gggtagagga ggtgcgggcg ctgctggagg cgggggcgct gcccaacgca
+      121 ccgaatagtt acggtcggag gccgatccag gtcatgatga tgggcagcgc ccgagtggcg
+      181 gagctgctgc tgctccacgg cgcggagccc aactgcgccg accccgccac tctcacccga
+      241 cccgtgcacg acgctgcccg ggagggcttc ctggacacgc tggtggtgct gcaccgggcc
+      301 ggggcgcggc tggacgtgcg cgatgcctgg ggccgtctgc ccgtggacct ggctgaggag
+      361 ctgggccatc gcgatgtcgc acggtacctg cgcgcggctg cggggggcac cagaggcagt
+      421 aaccatgccc gcatagatgc cgcggaaggt ccctcagaca tccccgattg a
+//
+LOCUS       TP53                    1182 bp    DNA     linear   PRI 06-DEC-2026
+DEFINITION  Homo sapiens TP53 coding sequence, canonical transcript
+            ENST00000269305, from Ensembl GRCh38.
+ACCESSION   ENSG00000141510
+VERSION     ENSG00000141510
+DBLINK      Ensembl:ENSG00000141510
+            Ensembl:ENST00000269305
+KEYWORDS    aging hallmark; CDS; canonical transcript.
+SOURCE      Homo sapiens (human)
+  ORGANISM  Homo sapiens
+            Eukaryota; Metazoa; Chordata; Craniata; Vertebrata; Euteleostomi;
+            Mammalia; Eutheria; Euarchontoglires; Primates; Haplorrhini;
+            Catarrhini; Hominidae; Homo.
+COMMENT     Retrieved from Ensembl REST for the Enigma Engine BioKernel.
+            Simulation and research-planning use only. This record carries
+            sequence and provenance; it carries no protocol, reagent or dose.
+FEATURES             Location/Qualifiers
+     source          1..1182
+                     /organism="Homo sapiens"
+                     /db_xref="taxon:9606"
+                     /chromosome="17"
+                     /note="genomic locus
+                     chr17:7661779-7687546 strand - on
+                     GRCh38"
+     CDS             1..1182
+                     /gene="TP53"
+                     /locus_tag="ENSG00000141510"
+                     /codon_start=1
+                     /transl_table=1
+                     /db_xref="Ensembl:ENST00000269305"
+                     /note="GC fraction 0.5685"
+ORIGIN
+        1 atggaggagc cgcagtcaga tcctagcgtc gagccccctc tgagtcagga aacattttca
+       61 gacctatgga aactacttcc tgaaaacaac gttctgtccc ccttgccgtc ccaagcaatg
+      121 gatgatttga tgctgtcccc ggacgatatt gaacaatggt tcactgaaga cccaggtcca
+      181 gatgaagctc ccagaatgcc agaggctgct ccccccgtgg cccctgcacc agcagctcct
+      241 acaccggcgg cccctgcacc agccccctcc tggcccctgt catcttctgt cccttcccag
+      301 aaaacctacc agggcagcta cggtttccgt ctgggcttct tgcattctgg gacagccaag
+      361 tctgtgactt gcacgtactc ccctgccctc aacaagatgt tttgccaact ggccaagacc
+      421 tgccctgtgc agctgtgggt tgattccaca cccccgcccg gcacccgcgt ccgcgccatg
+      481 gccatctaca agcagtcaca gcacatgacg gaggttgtga ggcgctgccc ccaccatgag
+      541 cgctgctcag atagcgatgg tctggcccct cctcagcatc ttatccgagt ggaaggaaat
+      601 ttgcgtgtgg agtatttgga tgacagaaac acttttcgac atagtgtggt ggtgccctat
+      661 gagccgcctg aggttggctc tgactgtacc accatccact acaactacat gtgtaacagt
+      721 tcctgcatgg gcggcatgaa ccggaggccc atcctcacca tcatcacact ggaagactcc
+      781 agtggtaatc tactgggacg gaacagcttt gaggtgcgtg tttgtgcctg tcctgggaga
+      841 gaccggcgca cagaggaaga gaatctccgc aagaaagggg agcctcacca cgagctgccc
+      901 ccagggagca ctaagcgagc actgcccaac aacaccagct cctctcccca gccaaagaag
+      961 aaaccactgg atggagaata tttcaccctt cagatccgtg ggcgtgagcg cttcgagatg
+     1021 ttccgagagc tgaatgaggc cttggaactc aaggatgccc aggctgggaa ggagccaggg
+     1081 gggagcaggg ctcactccag ccacctgaag tccaaaaagg gtcagtctac ctcccgccat
+     1141 aaaaaactca tgttcaagac agaagggcct gactcagact ga
+//
+LOCUS       SIRT1                   2244 bp    DNA     linear   PRI 06-DEC-2026
+DEFINITION  Homo sapiens SIRT1 coding sequence, canonical transcript
+            ENST00000212015, from Ensembl GRCh38.
+ACCESSION   ENSG00000096717
+VERSION     ENSG00000096717
+DBLINK      Ensembl:ENSG00000096717
+            Ensembl:ENST00000212015
+KEYWORDS    aging hallmark; CDS; canonical transcript.
+SOURCE      Homo sapiens (human)
+  ORGANISM  Homo sapiens
+            Eukaryota; Metazoa; Chordata; Craniata; Vertebrata; Euteleostomi;
+            Mammalia; Eutheria; Euarchontoglires; Primates; Haplorrhini;
+            Catarrhini; Hominidae; Homo.
+COMMENT     Retrieved from Ensembl REST for the Enigma Engine BioKernel.
+            Simulation and research-planning use only. This record carries
+            sequence and provenance; it carries no protocol, reagent or dose.
+FEATURES             Location/Qualifiers
+     source          1..2244
+                     /organism="Homo sapiens"
+                     /db_xref="taxon:9606"
+                     /chromosome="10"
+                     /note="genomic locus
+                     chr10:67884647-67918392 strand + on
+                     GRCh38"
+     CDS             1..2244
+                     /gene="SIRT1"
+                     /locus_tag="ENSG00000096717"
+                     /codon_start=1
+                     /transl_table=1
+                     /db_xref="Ensembl:ENST00000212015"
+                     /note="GC fraction 0.4737"
+ORIGIN
+        1 atggcggacg aggcggccct cgcccttcag cccggcggct ccccctcggc ggcgggggcc
+       61 gacagggagg ccgcgtcgtc ccccgccggg gagccgctcc gcaagaggcc gcggagagat
+      121 ggtcccggcc tcgagcggag cccgggcgag cccggtgggg cggccccaga gcgtgaggtg
+      181 ccggcggcgg ccaggggctg cccgggtgcg gcggcggcgg cgctgtggcg ggaggcggag
+      241 gcagaggcgg cggcggcagg cggggagcaa gaggcccagg cgactgcggc ggctggggaa
+      301 ggagacaatg ggccgggcct gcagggccca tctcgggagc caccgctggc cgacaacttg
+      361 tacgacgaag acgacgacga cgagggcgag gaggaggaag aggcggcggc ggcggcgatt
+      421 gggtaccgag ataaccttct gttcggtgat gaaattatca ctaatggttt tcattcctgt
+      481 gaaagtgatg aggaggatag agcctcacat gcaagctcta gtgactggac tccaaggcca
+      541 cggataggtc catatacttt tgttcagcaa catcttatga ttggcacaga tcctcgaaca
+      601 attcttaaag atttattgcc ggaaacaata cctccacctg agttggatga tatgacactg
+      661 tggcagattg ttattaatat cctttcagaa ccaccaaaaa ggaaaaaaag aaaagatatt
+      721 aatacaattg aagatgctgt gaaattactg caagagtgca aaaaaattat agttctaact
+      781 ggagctgggg tgtctgtttc atgtggaata cctgacttca ggtcaaggga tggtatttat
+      841 gctcgccttg ctgtagactt cccagatctt ccagatcctc aagcgatgtt tgatattgaa
+      901 tatttcagaa aagatccaag accattcttc aagtttgcaa aggaaatata tcctggacaa
+      961 ttccagccat ctctctgtca caaattcata gccttgtcag ataaggaagg aaaactactt
+     1021 cgcaactata cccagaacat agacacgctg gaacaggttg cgggaatcca aaggataatt
+     1081 cagtgtcatg gttcctttgc aacagcatct tgcctgattt gtaaatacaa agttgactgt
+     1141 gaagctgtac gaggagatat ttttaatcag gtagttcctc gatgtcctag gtgcccagct
+     1201 gatgaaccgc ttgctatcat gaaaccagag attgtgtttt ttggtgaaaa tttaccagaa
+     1261 cagtttcata gagccatgaa gtatgacaaa gatgaagttg acctcctcat tgttattggg
+     1321 tcttccctca aagtaagacc agtagcacta attccaagtt ccatacccca tgaagtgcct
+     1381 cagatattaa ttaatagaga acctttgcct catctgcatt ttgatgtaga gcttcttgga
+     1441 gactgtgatg tcataattaa tgaattgtgt cataggttag gtggtgaata tgccaaactt
+     1501 tgctgtaacc ctgtaaagct ttcagaaatt actgaaaaac ctccacgaac acaaaaagaa
+     1561 ttggcttatt tgtcagagtt gccacccaca cctcttcatg tttcagaaga ctcaagttca
+     1621 ccagaaagaa cttcaccacc agattcttca gtgattgtca cacttttaga ccaagcagct
+     1681 aagagtaatg atgatttaga tgtgtctgaa tcaaaaggtt gtatggaaga aaaaccacag
+     1741 gaagtacaaa cttctaggaa tgttgaaagt attgctgaac agatggaaaa tccggatttg
+     1801 aagaatgttg gttctagtac tggggagaaa aatgaaagaa cttcagtggc tggaacagtg
+     1861 agaaaatgct ggcctaatag agtggcaaag gagcagatta gtaggcggct tgatggtaat
+     1921 cagtatctgt ttttgccacc aaatcgttac attttccatg gcgctgaggt atattcagac
+     1981 tctgaagatg acgtcttatc ctctagttct tgtggcagta acagtgatag tgggacatgc
+     2041 cagagtccaa gtttagaaga acccatggag gatgaaagtg aaattgaaga attctacaat
+     2101 ggcttagaag atgagcctga tgttccagag agagctggag gagctggatt tgggactgat
+     2161 ggagatgatc aagaggcaat taatgaagct atatctgtga aacaggaagt aacagacatg
+     2221 aactatccat caaacaaatc atag
+//
+LOCUS       FOXO3                   2022 bp    DNA     linear   PRI 06-DEC-2026
+DEFINITION  Homo sapiens FOXO3 coding sequence, canonical transcript
+            ENST00000406360, from Ensembl GRCh38.
+ACCESSION   ENSG00000118689
+VERSION     ENSG00000118689
+DBLINK      Ensembl:ENSG00000118689
+            Ensembl:ENST00000406360
+KEYWORDS    aging hallmark; CDS; canonical transcript.
+SOURCE      Homo sapiens (human)
+  ORGANISM  Homo sapiens
+            Eukaryota; Metazoa; Chordata; Craniata; Vertebrata; Euteleostomi;
+            Mammalia; Eutheria; Euarchontoglires; Primates; Haplorrhini;
+            Catarrhini; Hominidae; Homo.
+COMMENT     Retrieved from Ensembl REST for the Enigma Engine BioKernel.
+            Simulation and research-planning use only. This record carries
+            sequence and provenance; it carries no protocol, reagent or dose.
+FEATURES             Location/Qualifiers
+     source          1..2022
+                     /organism="Homo sapiens"
+                     /db_xref="taxon:9606"
+                     /chromosome="6"
+                     /note="genomic locus
+                     chr6:108559652-108684774 strand + on
+                     GRCh38"
+     CDS             1..2022
+                     /gene="FOXO3"
+                     /locus_tag="ENSG00000118689"
+                     /codon_start=1
+                     /transl_table=1
+                     /db_xref="Ensembl:ENST00000406360"
+                     /note="GC fraction 0.6093"
+ORIGIN
+        1 atggcagagg caccggcttc cccggccccg ctctctccgc tcgaagtgga gctggacccg
+       61 gagttcgagc cccagagccg tccgcgatcc tgtacgtggc ccctgcaaag gccggagctc
+      121 caagcgagcc ctgccaagcc ctcgggggag acggccgccg actccatgat ccccgaggag
+      181 gaggacgatg aagacgacga ggacggcggg ggacgggccg gctcggccat ggcgatcggc
+      241 ggcggcggcg ggagcggcac gctgggctcc gggctgctcc ttgaggactc ggcccgggtg
+      301 ctggcacccg gagggcaaga ccccgggtct gggccagcca ccgcggcggg cgggctgagc
+      361 gggggtacac aggcgctgct gcagcctcag caaccgctgc caccgccgca gccgggggcg
+      421 gctgggggct ccgggcagcc gaggaaatgt tcgtcgcggc ggaacgcctg gggaaacctg
+      481 tcctacgcgg acctgatcac ccgcgccatc gagagctccc cggacaaacg gctcactctg
+      541 tcccagatct acgagtggat ggtgcgttgc gtgccctact tcaaggataa gggcgacagc
+      601 aacagctctg ccggctggaa gaactccatc cggcacaacc tgtcactgca tagtcgattc
+      661 atgcgggtcc agaatgaggg aactggcaag agctcttggt ggatcatcaa ccctgatggg
+      721 gggaagagcg gaaaagcccc ccggcggcgg gctgtctcca tggacaatag caacaagtat
+      781 accaagagcc gtggccgcgc agccaagaag aaggcagccc tgcagacagc ccccgaatca
+      841 gctgacgaca gtccctccca gctctccaag tggcctggca gccccacgtc acgcagcagt
+      901 gatgagctgg atgcgtggac ggacttccgt tcacgcacca attctaacgc cagcacagtc
+      961 agtggccgcc tgtcgcccat catggcaagc acagagttgg atgaagtcca ggacgatgat
+     1021 gcgcctctct cgcccatgct ctacagcagc tcagccagcc tgtcaccttc agtaagcaag
+     1081 ccgtgcacgg tggaactgcc acggctgact gatatggcag gcaccatgaa tctgaatgat
+     1141 gggctgactg aaaacctcat ggacgacctg ctggataaca tcacgctccc gccatcccag
+     1201 ccatcgccca ctgggggact catgcagcgg agctctagct tcccgtatac caccaagggc
+     1261 tcgggcctgg gctccccaac cagctccttt aacagcacgg tgttcggacc ttcatctctg
+     1321 aactccctac gccagtctcc catgcagacc atccaagaga acaagccagc taccttctct
+     1381 tccatgtcac actatggtaa ccagacactc caggacctgc tcacttcgga ctcacttagc
+     1441 cacagcgatg tcatgatgac acagtcggac cccttgatgt ctcaggccag caccgctgtg
+     1501 tctgcccaga attcccgccg gaacgtgatg cttcgcaatg atccgatgat gtcctttgct
+     1561 gcccagccta accagggaag tttggtcaat cagaacttgc tccaccacca gcaccaaacc
+     1621 cagggcgctc ttggtggcag ccgtgccttg tcgaattctg tcagcaacat gggcttgagt
+     1681 gagtccagca gccttgggtc agccaaacac cagcagcagt ctcctgtcag ccagtctatg
+     1741 caaaccctct cggactctct ctcaggctcc tccttgtact caactagtgc aaacctgccc
+     1801 gtcatgggcc atgagaagtt ccccagcgac ttggacctgg acatgttcaa tgggagcttg
+     1861 gaatgtgaca tggagtccat tatccgtagt gaactcatgg atgctgatgg gttggatttt
+     1921 aactttgatt ccctcatctc cacacagaat gttgttggtt tgaacgtggg gaacttcact
+     1981 ggtgctaagc aggcctcatc tcagagctgg gtgccaggct ga
+//
+LOCUS       LMNA                    1995 bp    DNA     linear   PRI 06-DEC-2026
+DEFINITION  Homo sapiens LMNA coding sequence, canonical transcript
+            ENST00000368300, from Ensembl GRCh38.
+ACCESSION   ENSG00000160789
+VERSION     ENSG00000160789
+DBLINK      Ensembl:ENSG00000160789
+            Ensembl:ENST00000368300
+KEYWORDS    aging hallmark; CDS; canonical transcript.
+SOURCE      Homo sapiens (human)
+  ORGANISM  Homo sapiens
+            Eukaryota; Metazoa; Chordata; Craniata; Vertebrata; Euteleostomi;
+            Mammalia; Eutheria; Euarchontoglires; Primates; Haplorrhini;
+            Catarrhini; Hominidae; Homo.
+COMMENT     Retrieved from Ensembl REST for the Enigma Engine BioKernel.
+            Simulation and research-planning use only. This record carries
+            sequence and provenance; it carries no protocol, reagent or dose.
+FEATURES             Location/Qualifiers
+     source          1..1995
+                     /organism="Homo sapiens"
+                     /db_xref="taxon:9606"
+                     /chromosome="1"
+                     /note="genomic locus
+                     chr1:156082572-156140085 strand + on
+                     GRCh38"
+     CDS             1..1995
+                     /gene="LMNA"
+                     /locus_tag="ENSG00000160789"
+                     /codon_start=1
+                     /transl_table=1
+                     /db_xref="Ensembl:ENST00000368300"
+                     /note="GC fraction 0.6326"
+ORIGIN
+        1 atggagaccc cgtcccagcg gcgcgccacc cgcagcgggg cgcaggccag ctccactccg
+       61 ctgtcgccca cccgcatcac ccggctgcag gagaaggagg acctgcagga gctcaatgat
+      121 cgcttggcgg tctacatcga ccgtgtgcgc tcgctggaaa cggagaacgc agggctgcgc
+      181 cttcgcatca ccgagtctga agaggtggtc agccgcgagg tgtccggcat caaggccgcc
+      241 tacgaggccg agctcgggga tgcccgcaag acccttgact cagtagccaa ggagcgcgcc
+      301 cgcctgcagc tggagctgag caaagtgcgt gaggagttta aggagctgaa agcgcgcaat
+      361 accaagaagg agggtgacct gatagctgct caggctcggc tgaaggacct ggaggctctg
+      421 ctgaactcca aggaggccgc actgagcact gctctcagtg agaagcgcac gctggagggc
+      481 gagctgcatg atctgcgggg ccaggtggcc aagcttgagg cagccctagg tgaggccaag
+      541 aagcaacttc aggatgagat gctgcggcgg gtggatgctg agaacaggct gcagaccatg
+      601 aaggaggaac tggacttcca gaagaacatc tacagtgagg agctgcgtga gaccaagcgc
+      661 cgtcatgaga cccgactggt ggagattgac aatgggaagc agcgtgagtt tgagagccgg
+      721 ctggcggatg cgctgcagga actgcgggcc cagcatgagg accaggtgga gcagtataag
+      781 aaggagctgg agaagactta ttctgccaag ctggacaatg ccaggcagtc tgctgagagg
+      841 aacagcaacc tggtgggggc tgcccacgag gagctgcagc agtcgcgcat ccgcatcgac
+      901 agcctctctg cccagctcag ccagctccag aagcagctgg cagccaagga ggcgaagctt
+      961 cgagacctgg aggactcact ggcccgtgag cgggacacca gccggcggct gctggcggaa
+     1021 aaggagcggg agatggccga gatgcgggca aggatgcagc agcagctgga cgagtaccag
+     1081 gagcttctgg acatcaagct ggccctggac atggagatcc acgcctaccg caagctcttg
+     1141 gagggcgagg aggagaggct acgcctgtcc cccagcccta cctcgcagcg cagccgtggc
+     1201 cgtgcttcct ctcactcatc ccagacacag ggtgggggca gcgtcaccaa aaagcgcaaa
+     1261 ctggagtcca ctgagagccg cagcagcttc tcacagcacg cacgcactag cgggcgcgtg
+     1321 gccgtggagg aggtggatga ggagggcaag tttgtccggc tgcgcaacaa gtccaatgag
+     1381 gaccagtcca tgggcaattg gcagatcaag cgccagaatg gagatgatcc cttgctgact
+     1441 taccggttcc caccaaagtt caccctgaag gctgggcagg tggtgacgat ctgggctgca
+     1501 ggagctgggg ccacccacag cccccctacc gacctggtgt ggaaggcaca gaacacctgg
+     1561 ggctgcggga acagcctgcg tacggctctc atcaactcca ctggggaaga agtggccatg
+     1621 cgcaagctgg tgcgctcagt gactgtggtt gaggacgacg aggatgagga tggagatgac
+     1681 ctgctccatc accaccacgg ctcccactgc agcagctcgg gggaccccgc tgagtacaac
+     1741 ctgcgctcgc gcaccgtgct gtgcgggacc tgcgggcagc ctgccgacaa ggcatctgcc
+     1801 agcggctcag gagcccaggt gggcggaccc atctcctctg gctcttctgc ctccagtgtc
+     1861 acggtcactc gcagctaccg cagtgtgggg ggcagtgggg gtggcagctt cggggacaat
+     1921 ctggtcaccc gctcctacct cctgggcaac tccagccccc gaacccagag cccccagaac
+     1981 tgcagcatca tgtaa
+//
+LOCUS       ATM                     9171 bp    DNA     linear   PRI 06-DEC-2026
+DEFINITION  Homo sapiens ATM coding sequence, canonical transcript
+            ENST00000675843, from Ensembl GRCh38.
+ACCESSION   ENSG00000149311
+VERSION     ENSG00000149311
+DBLINK      Ensembl:ENSG00000149311
+            Ensembl:ENST00000675843
+KEYWORDS    aging hallmark; CDS; canonical transcript.
+SOURCE      Homo sapiens (human)
+  ORGANISM  Homo sapiens
+            Eukaryota; Metazoa; Chordata; Craniata; Vertebrata; Euteleostomi;
+            Mammalia; Eutheria; Euarchontoglires; Primates; Haplorrhini;
+            Catarrhini; Hominidae; Homo.
+COMMENT     Retrieved from Ensembl REST for the Enigma Engine BioKernel.
+            Simulation and research-planning use only. This record carries
+            sequence and provenance; it carries no protocol, reagent or dose.
+FEATURES             Location/Qualifiers
+     source          1..9171
+                     /organism="Homo sapiens"
+                     /db_xref="taxon:9606"
+                     /chromosome="11"
+                     /note="genomic locus
+                     chr11:108222788-108369102 strand + on
+                     GRCh38"
+     CDS             1..9171
+                     /gene="ATM"
+                     /locus_tag="ENSG00000149311"
+                     /codon_start=1
+                     /transl_table=1
+                     /db_xref="Ensembl:ENST00000675843"
+                     /note="GC fraction 0.3879"
+ORIGIN
+        1 atgagtctag tacttaatga tctgcttatc tgctgccgtc aactagaaca tgatagagct
+       61 acagaacgaa agaaagaagt tgagaaattt aagcgcctga ttcgagatcc tgaaacaatt
+      121 aaacatctag atcggcattc agattccaaa caaggaaaat atttgaattg ggatgctgtt
+      181 tttagatttt tacagaaata tattcagaaa gaaacagaat gtctgagaat agcaaaacca
+      241 aatgtatcag cctcaacaca agcctccagg cagaaaaaga tgcaggaaat cagtagtttg
+      301 gtcaaatact tcatcaaatg tgcaaacaga agagcaccta ggctaaaatg tcaagaactc
+      361 ttaaattata tcatggatac agtgaaagat tcatctaatg gtgctattta cggagctgat
+      421 tgtagcaaca tactactcaa agacattctt tctgtgagaa aatactggtg tgaaatatct
+      481 cagcaacagt ggttagaatt gttctctgtg tacttcaggc tctatctgaa accttcacaa
+      541 gatgttcata gagttttagt ggctagaata attcatgctg ttaccaaagg atgctgttct
+      601 cagactgacg gattaaattc caaatttttg gacttttttt ccaaggctat tcagtgtgcg
+      661 agacaagaaa agagctcttc aggtctaaat catatcttag cagctcttac tatcttcctc
+      721 aagactttgg ctgtcaactt tcgaattcga gtgtgtgaat taggagatga aattcttccc
+      781 actttgcttt atatttggac tcaacatagg cttaatgatt ctttaaaaga agtcattatt
+      841 gaattatttc aactgcaaat ttatatccat catccgaaag gagccaaaac ccaagaaaaa
+      901 ggtgcttatg aatcaacaaa atggagaagt attttataca acttatatga tctgctagtg
+      961 aatgagataa gtcatatagg aagtagagga aagtattctt caggatttcg taatattgcc
+     1021 gtcaaagaaa atttgattga attgatggca gatatctgtc accaggtttt taatgaagat
+     1081 accagatcct tggagatttc tcaatcttac actactacac aaagagaatc tagtgattac
+     1141 agtgtccctt gcaaaaggaa gaaaatagaa ctaggctggg aagtaataaa agatcacctt
+     1201 cagaagtcac agaatgattt tgatcttgtg ccttggctac agattgcaac ccaattaata
+     1261 tcaaagtatc ctgcaagttt acctaactgt gagctgtctc cattactgat gatactatct
+     1321 cagcttctac cccaacagcg acatggggaa cgtacaccat atgtgttacg atgccttacg
+     1381 gaagttgcat tgtgtcaaga caagaggtca aacctagaaa gctcacaaaa gtcagattta
+     1441 ttaaaactct ggaataaaat ttggtgtatt acctttcgtg gtataagttc tgagcaaata
+     1501 caagctgaaa actttggctt acttggagcc ataattcagg gtagtttagt tgaggttgac
+     1561 agagaattct ggaagttatt tactgggtca gcctgcagac cttcatgtcc tgcagtatgc
+     1621 tgtttgactt tggcactgac caccagtata gttccaggaa cggtaaaaat gggaatagag
+     1681 caaaatatgt gtgaagtaaa tagaagcttt tctttaaagg aatcaataat gaaatggctc
+     1741 ttattctatc agttagaggg tgacttagaa aatagcacag aagtgcctcc aattcttcac
+     1801 agtaattttc ctcatcttgt actggagaaa attcttgtga gtctcactat gaaaaactgt
+     1861 aaagctgcaa tgaatttttt ccaaagcgtg ccagaatgtg aacaccacca aaaagataaa
+     1921 gaagaacttt cattctcaga agtagaagaa ctatttcttc agacaacttt tgacaagatg
+     1981 gactttttaa ccattgtgag agaatgtggt atagaaaagc accagtccag tattggcttc
+     2041 tctgtccacc agaatctcaa ggaatcactg gatcgctgtc ttctgggatt atcagaacag
+     2101 cttctgaata attactcatc tgagattaca aattcagaaa ctcttgtccg gtgttcacgt
+     2161 cttttggtgg gtgtccttgg ctgctactgt tacatgggtg taatagctga agaggaagca
+     2221 tataagtcag aattattcca gaaagccaag tctctaatgc aatgtgcagg agaaagtatc
+     2281 actctgttta aaaataagac aaatgaggaa ttcagaattg gttccttgag aaatatgatg
+     2341 cagctatgta cacgttgctt gagcaactgt accaagaaga gtccaaataa gattgcatct
+     2401 ggctttttcc tgcgattgtt aacatcaaag ctaatgaatg acattgcaga tatttgtaaa
+     2461 agtttagcat ccttcatcaa aaagccattt gaccgtggag aagtagaatc aatggaagat
+     2521 gatactaatg gaaatctaat ggaggtggag gatcagtcat ccatgaatct atttaacgat
+     2581 taccctgata gtagtgttag tgatgcaaac gaacctggag agagccaaag taccataggt
+     2641 gccattaatc ctttagctga agaatatctg tcaaagcaag atctactttt cttagacatg
+     2701 ctcaagttct tgtgtttgtg tgtaactact gctcagacca atactgtgtc ctttagggca
+     2761 gctgatattc ggaggaaatt gttaatgtta attgattcta gcacgctaga acctaccaaa
+     2821 tccctccacc tgcatatgta tctaatgctt ttaaaggagc ttcctggaga agagtacccc
+     2881 ttgccaatgg aagatgttct tgaacttctg aaaccactat ccaatgtgtg ttctttgtat
+     2941 cgtcgtgacc aagatgtttg taaaactatt ttaaaccatg tccttcatgt agtgaaaaac
+     3001 ctaggtcaaa gcaatatgga ctctgagaac acaagggatg ctcaaggaca gtttcttaca
+     3061 gtaattggag cattttggca tctaacaaag gagaggaaat atatattctc tgtaagaatg
+     3121 gccctagtaa attgccttaa aactttgctt gaggctgatc cttattcaaa atgggccatt
+     3181 cttaatgtaa tgggaaaaga ctttcctgta aatgaagtat ttacacaatt tcttgctgac
+     3241 aatcatcacc aagttcgcat gttggctgca gagtcaatca atagattgtt ccaggacacg
+     3301 aagggagatt cttccaggtt actgaaagca cttcctttga agcttcagca aacagctttt
+     3361 gaaaatgcat acttgaaagc tcaggaagga atgagagaaa tgtcccatag tgctgagaac
+     3421 cctgaaactt tggatgaaat ttataataga aaatctgttt tactgacgtt gatagctgtg
+     3481 gttttatcct gtagccctat ctgcgaaaaa caggctttgt ttgccctgtg taaatctgtg
+     3541 aaagagaatg gattagaacc tcaccttgtg aaaaaggttt tagagaaagt ttctgaaact
+     3601 tttggatata gacgtttaga agactttatg gcatctcatt tagattatct ggttttggaa
+     3661 tggctaaatc ttcaagatac tgaatacaac ttatcttctt ttccttttat tttattaaac
+     3721 tacacaaata ttgaggattt ctatagatct tgttataagg ttttgattcc acatctggtg
+     3781 attagaagtc attttgatga ggtgaagtcc attgctaatc agattcaaga ggactggaaa
+     3841 agtcttctaa cagactgctt tccaaagatt cttgtaaata ttcttcctta ttttgcctat
+     3901 gagggtacca gagacagtgg gatggcacag caaagagaga ctgctaccaa ggtctatgat
+     3961 atgcttaaaa gtgaaaactt attgggaaaa cagattgatc acttattcat tagtaattta
+     4021 ccagagattg tggtggagtt attgatgacg ttacatgagc cagcaaattc tagtgccagt
+     4081 cagagcactg acctctgtga cttttcaggg gatttggatc ctgctcctaa tccacctcat
+     4141 tttccatcgc atgtgattaa agcaacattt gcctatatca gcaattgtca taaaaccaag
+     4201 ttaaaaagca ttttagaaat tctttccaaa agccctgatt cctatcagaa aattcttctt
+     4261 gccatatgtg agcaagcagc tgaaacaaat aatgtttata agaagcacag aattcttaaa
+     4321 atatatcacc tgtttgttag tttattactg aaagatataa aaagtggctt aggaggagct
+     4381 tgggcctttg ttcttcgaga cgttatttat actttgattc actatatcaa ccaaaggcct
+     4441 tcttgtatca tggatgtgtc attacgtagc ttctcccttt gttgtgactt attaagtcag
+     4501 gtttgccaga cagccgtgac ttactgtaag gatgctctag aaaaccatct tcatgttatt
+     4561 gttggtacac ttatacccct tgtgtatgag caggtggagg ttcagaaaca ggtattggac
+     4621 ttgttgaaat acttagtgat agataacaag gataatgaaa acctctatat cacgattaag
+     4681 cttttagatc cttttcctga ccatgttgtt tttaaggatt tgcgtattac tcagcaaaaa
+     4741 atcaaataca gtagaggacc cttttcactc ttggaggaaa ttaaccattt tctctcagta
+     4801 agtgtttatg atgcacttcc attgacaaga cttgaaggac taaaggatct tcgaagacaa
+     4861 ctggaactac ataaagatca gatggtggac attatgagag cttctcagga taatccgcaa
+     4921 gatgggatta tggtgaaact agttgtcaat ttgttgcagt tatccaagat ggcaataaac
+     4981 cacactggtg aaaaagaagt tctagaggct gttggaagct gcttgggaga agtgggtcct
+     5041 atagatttct ctaccatagc tatacaacat agtaaagatg catcttatac caaggccctt
+     5101 aagttatttg aagataaaga acttcagtgg accttcataa tgctgaccta cctgaataac
+     5161 acactggtag aagattgtgt caaagttcga tcagcagctg ttacctgttt gaaaaacatt
+     5221 ttagccacaa agactggaca tagtttctgg gagatttata agatgacaac agatccaatg
+     5281 ctggcctatc tacagccttt tagaacatca agaaaaaagt ttttagaagt acccagattt
+     5341 gacaaagaaa acccttttga aggcctggat gatataaatc tgtggattcc tctaagtgaa
+     5401 aatcatgaca tttggataaa gacactgact tgtgcttttt tggacagtgg aggcacaaaa
+     5461 tgtgaaattc ttcaattatt aaagccaatg tgtgaagtga aaactgactt ttgtcagact
+     5521 gtacttccat acttgattca tgatatttta ctccaagata caaatgaatc atggagaaat
+     5581 ctgctttcta cacatgttca gggatttttc accagctgtc ttcgacactt ctcgcaaacg
+     5641 agccgatcca caacccctgc aaacttggat tcagagtcag agcacttttt ccgatgctgt
+     5701 ttggataaaa aatcacaaag aacaatgctt gctgttgtgg actacatgag aagacaaaag
+     5761 agaccttctt caggaacaat ttttaatgat gctttctggc tggatttaaa ttatctagaa
+     5821 gttgccaagg tagctcagtc ttgtgctgct cactttacag ctttactcta tgcagaaatc
+     5881 tatgcagata agaaaagtat ggatgatcaa gagaaaagaa gtcttgcatt tgaagaagga
+     5941 agccagagta caactatttc tagcttgagt gaaaaaagta aagaagaaac tggaataagt
+     6001 ttacaggatc ttctcttaga aatctacaga agtatagggg agccagatag tttgtatggc
+     6061 tgtggtggag ggaagatgtt acaacccatt actagactac gaacatatga acacgaagca
+     6121 atgtggggca aagccctagt aacatatgac ctcgaaacag caatcccctc atcaacacgc
+     6181 caggcaggaa tcattcaggc cttgcagaat ttgggactct gccatattct ttccgtctat
+     6241 ttaaaaggat tggattatga aaataaagac tggtgtcctg aactagaaga acttcattac
+     6301 caagcagcat ggaggaatat gcagtgggac cattgcactt ccgtcagcaa agaagtagaa
+     6361 ggaaccagtt accatgaatc attgtacaat gctctacaat ctctaagaga cagagaattc
+     6421 tctacatttt atgaaagtct caaatatgcc agagtaaaag aagtggaaga gatgtgtaag
+     6481 cgcagccttg agtctgtgta ttcgctctat cccacactta gcaggttgca ggccattgga
+     6541 gagctggaaa gcattgggga gcttttctca agatcagtca cacatagaca actctctgaa
+     6601 gtatatatta agtggcagaa acactcccag cttctcaagg acagtgattt tagttttcag
+     6661 gagcctatca tggctctacg cacagtcatt ttggagatcc tgatggaaaa ggaaatggac
+     6721 aactcacaaa gagaatgtat taaggacatt ctcaccaaac accttgtaga actctctata
+     6781 ctggccagaa ctttcaagaa cactcagctc cctgaaaggg caatatttca aattaaacag
+     6841 tacaattcag ttagctgtgg agtctctgag tggcagctgg aagaagcaca agtattctgg
+     6901 gcaaaaaagg agcagagtct tgccctgagt attctcaagc aaatgatcaa gaagttggat
+     6961 gccagctgtg cagcgaacaa tcccagccta aaacttacat acacagaatg tctgagggtt
+     7021 tgtggcaact ggttagcaga aacgtgctta gaaaatcctg cggtcatcat gcagacctat
+     7081 ctagaaaagg cagtagaagt tgctggaaat tatgatggag aaagtagtga tgagctaaga
+     7141 aatggaaaaa tgaaggcatt tctctcatta gcccggtttt cagatactca ataccaaaga
+     7201 attgaaaact acatgaaatc atcggaattt gaaaacaagc aagctctcct gaaaagagcc
+     7261 aaagaggaag taggtctcct tagggaacat aaaattcaga caaacagata cacagtaaag
+     7321 gttcagcgag agctggagtt ggatgaatta gccctgcgtg cactgaaaga ggatcgtaaa
+     7381 cgcttcttat gtaaagcagt tgaaaattat atcaactgct tattaagtgg agaagaacat
+     7441 gatatgtggg tattccgact ttgttccctc tggcttgaaa attctggagt ttctgaagtc
+     7501 aatggcatga tgaagagaga cggaatgaag attccaacat ataaattttt gcctcttatg
+     7561 taccaattgg ctgctagaat ggggaccaag atgatgggag gcctaggatt tcatgaagtc
+     7621 ctcaataatc taatctctag aatttcaatg gatcaccccc atcacacttt gtttattata
+     7681 ctggccttag caaatgcaaa cagagatgaa tttctgacta aaccagaggt agccagaaga
+     7741 agcagaataa ctaaaaatgt gcctaaacaa agctctcagc ttgatgagga tcgaacagag
+     7801 gctgcaaata gaataatatg tactatcaga agtaggagac ctcagatggt cagaagtgtt
+     7861 gaggcacttt gtgatgctta tattatatta gcaaacttag atgccactca gtggaagact
+     7921 cagagaaaag gcataaatat tccagcagac cagccaatta ctaaacttaa gaatttagaa
+     7981 gatgttgttg tccctactat ggaaattaag gtggaccaca caggagaata tggaaatctg
+     8041 gtgactatac agtcatttaa agcagaattt cgcttagcag gaggtgtaaa tttaccaaaa
+     8101 ataatagatt gtgtaggttc cgatggcaag gagaggagac agcttgttaa gggccgtgat
+     8161 gacctgagac aagatgctgt catgcaacag gtcttccaga tgtgtaatac attactgcag
+     8221 agaaacacgg aaactaggaa gaggaaatta actatctgta cttataaggt ggttcccctc
+     8281 tctcagcgaa gtggtgttct tgaatggtgc acaggaactg tccccattgg tgaatttctt
+     8341 gttaacaatg aagatggtgc tcataaaaga tacaggccaa atgatttcag tgcctttcag
+     8401 tgccaaaaga aaatgatgga ggtgcaaaaa aagtcttttg aagagaaata tgaagtcttc
+     8461 atggatgttt gccaaaattt tcaaccagtt ttccgttact tctgcatgga aaaattcttg
+     8521 gatccagcta tttggtttga gaagcgattg gcttatacgc gcagtgtagc tacttcttct
+     8581 attgttggtt acatacttgg acttggtgat agacatgtac agaatatctt gataaatgag
+     8641 cagtcagcag aacttgtaca tatagatcta ggtgttgctt ttgaacaggg caaaatcctt
+     8701 cctactcctg agacagttcc ttttagactc accagagata ttgtggatgg catgggcatt
+     8761 acgggtgttg aaggtgtctt cagaagatgc tgtgagaaaa ccatggaagt gatgagaaac
+     8821 tctcaggaaa ctctgttaac cattgtagag gtccttctat atgatccact ctttgactgg
+     8881 accatgaatc ctttgaaagc tttgtattta cagcagaggc cggaagatga aactgagctt
+     8941 caccctactc tgaatgcaga tgaccaagaa tgcaaacgaa atctcagtga tattgaccag
+     9001 agtttcaaca aagtagctga acgtgtctta atgagactac aagagaaact gaaaggagtg
+     9061 gaagaaggca ctgtgctcag tgttggtgga caagtgaatt tgctcataca gcaggccata
+     9121 gaccccaaaa atctcagccg acttttccca ggatggaaag cttgggtgtg a
+//
+LOCUS       MTOR                    7650 bp    DNA     linear   PRI 06-DEC-2026
+DEFINITION  Homo sapiens MTOR coding sequence, canonical transcript
+            ENST00000361445, from Ensembl GRCh38.
+ACCESSION   ENSG00000198793
+VERSION     ENSG00000198793
+DBLINK      Ensembl:ENSG00000198793
+            Ensembl:ENST00000361445
+KEYWORDS    aging hallmark; CDS; canonical transcript.
+SOURCE      Homo sapiens (human)
+  ORGANISM  Homo sapiens
+            Eukaryota; Metazoa; Chordata; Craniata; Vertebrata; Euteleostomi;
+            Mammalia; Eutheria; Euarchontoglires; Primates; Haplorrhini;
+            Catarrhini; Hominidae; Homo.
+COMMENT     Retrieved from Ensembl REST for the Enigma Engine BioKernel.
+            Simulation and research-planning use only. This record carries
+            sequence and provenance; it carries no protocol, reagent or dose.
+FEATURES             Location/Qualifiers
+     source          1..7650
+                     /organism="Homo sapiens"
+                     /db_xref="taxon:9606"
+                     /chromosome="1"
+                     /note="genomic locus
+                     chr1:11106531-11262556 strand - on
+                     GRCh38"
+     CDS             1..7650
+                     /gene="MTOR"
+                     /locus_tag="ENSG00000198793"
+                     /codon_start=1
+                     /transl_table=1
+                     /db_xref="Ensembl:ENST00000361445"
+                     /note="GC fraction 0.5314"
+ORIGIN
+        1 atgcttggaa ccggacctgc cgccgccacc accgctgcca ccacatctag caatgtgagc
+       61 gtcctgcagc agtttgccag tggcctaaag agccggaatg aggaaaccag ggccaaagcc
+      121 gccaaggagc tccagcacta tgtcaccatg gaactccgag agatgagtca agaggagtct
+      181 actcgcttct atgaccaact gaaccatcac atttttgaat tggtttccag ctcagatgcc
+      241 aatgagagga aaggtggcat cttggccata gctagcctca taggagtgga aggtgggaat
+      301 gccacccgaa ttggcagatt tgccaactat cttcggaacc tcctcccctc caatgaccca
+      361 gttgtcatgg aaatggcatc caaggccatt ggccgtcttg ccatggcagg ggacactttt
+      421 accgctgagt acgtggaatt tgaggtgaag cgagccctgg aatggctggg tgctgaccgc
+      481 aatgagggcc ggagacatgc agctgtcctg gttctccgtg agctggccat cagcgtccct
+      541 accttcttct tccagcaagt gcaacccttc tttgacaaca tttttgtggc cgtgtgggac
+      601 cccaaacagg ccatccgtga gggagctgta gccgcccttc gtgcctgtct gattctcaca
+      661 acccagcgtg agccgaagga gatgcagaag cctcagtggt acaggcacac atttgaagaa
+      721 gcagagaagg gatttgatga gaccttggcc aaagagaagg gcatgaatcg ggatgatcgg
+      781 atccatggag ccttgttgat ccttaacgag ctggtccgaa tcagcagcat ggagggagag
+      841 cgtctgagag aagaaatgga agaaatcaca cagcagcagc tggtacacga caagtactgc
+      901 aaagatctca tgggcttcgg aacaaaacct cgtcacatta cccccttcac cagtttccag
+      961 gctgtacagc cccagcagtc aaatgccttg gtggggctgc tggggtacag ctctcaccaa
+     1021 ggcctcatgg gatttgggac ctcccccagt ccagctaagt ccaccctggt ggagagccgg
+     1081 tgttgcagag acttgatgga ggagaaattt gatcaggtgt gccagtgggt gctgaaatgc
+     1141 aggaatagca agaactcgct gatccaaatg acaatcctta atttgttgcc ccgcttggct
+     1201 gcattccgac cttctgcctt cacagatacc cagtatctcc aagataccat gaaccatgtc
+     1261 ctaagctgtg tcaagaagga gaaggaacgt acagcggcct tccaagccct ggggctactt
+     1321 tctgtggctg tgaggtctga gtttaaggtc tatttgcctc gcgtgctgga catcatccga
+     1381 gcggccctgc ccccaaagga cttcgcccat aagaggcaga aggcaatgca ggtggatgcc
+     1441 acagtcttca cttgcatcag catgctggct cgagcaatgg ggccaggcat ccagcaggat
+     1501 atcaaggagc tgctggagcc catgctggca gtgggactaa gccctgccct cactgcagtg
+     1561 ctctacgacc tgagccgtca gattccacag ctaaagaagg acattcaaga tgggctactg
+     1621 aaaatgctgt ccctggtcct tatgcacaaa ccccttcgcc acccaggcat gcccaagggc
+     1681 ctggcccatc agctggcctc tcctggcctc acgaccctcc ctgaggccag cgatgtgggc
+     1741 agcatcactc ttgccctccg aacgcttggc agctttgaat ttgaaggcca ctctctgacc
+     1801 caatttgttc gccactgtgc ggatcatttc ctgaacagtg agcacaagga gatccgcatg
+     1861 gaggctgccc gcacctgctc ccgcctgctc acaccctcca tccacctcat cagtggccat
+     1921 gctcatgtgg ttagccagac cgcagtgcaa gtggtggcag atgtgcttag caaactgctc
+     1981 gtagttggga taacagatcc tgaccctgac attcgctact gtgtcttggc gtccctggac
+     2041 gagcgctttg atgcacacct ggcccaggcg gagaacttgc aggccttgtt tgtggctctg
+     2101 aatgaccagg tgtttgagat ccgggagctg gccatctgca ctgtgggccg actcagtagc
+     2161 atgaaccctg cctttgtcat gcctttcctg cgcaagatgc tcatccagat tttgacagag
+     2221 ttggagcaca gtgggattgg aagaatcaaa gagcagagtg cccgcatgct ggggcacctg
+     2281 gtctccaatg ccccccgact catccgcccc tacatggagc ctattctgaa ggcattaatt
+     2341 ttgaaactga aagatccaga ccctgatcca aacccaggtg tgatcaataa tgtcctggca
+     2401 acaataggag aattggcaca ggttagtggc ctggaaatga ggaaatgggt tgatgaactt
+     2461 tttattatca tcatggacat gctccaggat tcctctttgt tggccaaaag gcaggtggct
+     2521 ctgtggaccc tgggacagtt ggtggccagc actggctatg tagtagagcc ctacaggaag
+     2581 taccctactt tgcttgaggt gctactgaat tttctgaaga ctgagcagaa ccagggtaca
+     2641 cgcagagagg ccatccgtgt gttagggctt ttaggggctt tggatcctta caagcacaaa
+     2701 gtgaacattg gcatgataga ccagtcccgg gatgcctctg ctgtcagcct gtcagaatcc
+     2761 aagtcaagtc aggattcctc tgactatagc actagtgaaa tgctggtcaa catgggaaac
+     2821 ttgcctctgg atgagttcta cccagctgtg tccatggtgg ccctgatgcg gatcttccga
+     2881 gaccagtcac tctctcatca tcacaccatg gttgtccagg ccatcacctt catcttcaag
+     2941 tccctgggac tcaaatgtgt gcagttcctg ccccaggtca tgcccacgtt ccttaacgtc
+     3001 attcgagtct gtgatggggc catccgggaa tttttgttcc agcagctggg aatgttggtg
+     3061 tcctttgtga agagccacat cagaccttat atggatgaaa tagtcaccct catgagagaa
+     3121 ttctgggtca tgaacacctc aattcagagc acgatcattc ttctcattga gcaaattgtg
+     3181 gtagctcttg ggggtgaatt taagctctac ctgccccagc tgatcccaca catgctgcgt
+     3241 gtcttcatgc atgacaacag cccaggccgc attgtctcta tcaagttact ggctgcaatc
+     3301 cagctgtttg gcgccaacct ggatgactac ctgcatttac tgctgcctcc tattgttaag
+     3361 ttgtttgatg cccctgaagc tccactgcca tctcgaaagg cagcgctaga gactgtggac
+     3421 cgcctgacgg agtccctgga tttcactgac tatgcctccc ggatcattca ccctattgtt
+     3481 cgaacactgg accagagccc agaactgcgc tccacagcca tggacacgct gtcttcactt
+     3541 gtttttcagc tggggaagaa gtaccaaatt ttcattccaa tggtgaataa agttctggtg
+     3601 cgacaccgaa tcaatcatca gcgctatgat gtgctcatct gcagaattgt caagggatac
+     3661 acacttgctg atgaagagga ggatcctttg atttaccagc atcggatgct taggagtggc
+     3721 caaggggatg cattggctag tggaccagtg gaaacaggac ccatgaagaa actgcacgtc
+     3781 agcaccatca acctccaaaa ggcctggggc gctgccagga gggtctccaa agatgactgg
+     3841 ctggaatggc tgagacggct gagcctggag ctgctgaagg actcatcatc gccctccctg
+     3901 cgctcctgct gggccctggc acaggcctac aacccgatgg ccagggatct cttcaatgct
+     3961 gcatttgtgt cctgctggtc tgaactgaat gaagatcaac aggatgagct catcagaagc
+     4021 atcgagttgg ccctcacctc acaagacatc gctgaagtca cacagaccct cttaaacttg
+     4081 gctgaattca tggaacacag tgacaagggc cccctgccac tgagagatga caatggcatt
+     4141 gttctgctgg gtgagagagc tgccaagtgc cgagcatatg ccaaagcact acactacaaa
+     4201 gaactggagt tccagaaagg ccccacccct gccattctag aatctctcat cagcattaat
+     4261 aataagctac agcagccgga ggcagcggcc ggagtgttag aatatgccat gaaacacttt
+     4321 ggagagctgg agatccaggc tacctggtat gagaaactgc acgagtggga ggatgccctt
+     4381 gtggcctatg acaagaaaat ggacaccaac aaggacgacc cagagctgat gctgggccgc
+     4441 atgcgctgcc tcgaggcctt gggggaatgg ggtcaactcc accagcagtg ctgtgaaaag
+     4501 tggaccctgg ttaatgatga gacccaagcc aagatggccc ggatggctgc tgcagctgca
+     4561 tggggtttag gtcagtggga cagcatggaa gaatacacct gtatgatccc tcgggacacc
+     4621 catgatgggg cattttatag agctgtgctg gcactgcatc aggacctctt ctccttggca
+     4681 caacagtgca ttgacaaggc cagggacctg ctggatgctg aattaactgc gatggcagga
+     4741 gagagttaca gtcgggcata tggggccatg gtttcttgcc acatgctgtc cgagctggag
+     4801 gaggttatcc agtacaaact tgtccccgag cgacgagaga tcatccgcca gatctggtgg
+     4861 gagagactgc agggctgcca gcgtatcgta gaggactggc agaaaatcct tatggtgcgg
+     4921 tcccttgtgg tcagccctca tgaagacatg agaacctggc tcaagtatgc aagcctgtgc
+     4981 ggcaagagtg gcaggctggc tcttgctcat aaaactttag tgttgctcct gggagttgat
+     5041 ccgtctcggc aacttgacca tcctctgcca acagttcacc ctcaggtgac ctatgcctac
+     5101 atgaaaaaca tgtggaagag tgcccgcaag atcgatgcct tccagcacat gcagcatttt
+     5161 gtccagacca tgcagcaaca ggcccagcat gccatcgcta ctgaggacca gcagcataag
+     5221 caggaactgc acaagctcat ggcccgatgc ttcctgaaac ttggagagtg gcagctgaat
+     5281 ctacagggca tcaatgagag cacaatcccc aaagtgctgc agtactacag cgccgccaca
+     5341 gagcacgacc gcagctggta caaggcctgg catgcgtggg cagtgatgaa cttcgaagct
+     5401 gtgctacact acaaacatca gaaccaagcc cgcgatgaga agaagaaact gcgtcatgcc
+     5461 agcggggcca acatcaccaa cgccaccact gccgccacca cggccgccac tgccaccacc
+     5521 actgccagca ccgagggcag caacagtgag agcgaggccg agagcaccga gaacagcccc
+     5581 accccatcgc cgctgcagaa gaaggtcact gaggatctgt ccaaaaccct cctgatgtac
+     5641 acggtgcctg ccgtccaggg cttcttccgt tccatctcct tgtcacgagg caacaacctc
+     5701 caggatacac tcagagttct caccttatgg tttgattatg gtcactggcc agatgtcaat
+     5761 gaggccttag tggagggggt gaaagccatc cagattgata cctggctaca ggttatacct
+     5821 cagctcattg caagaattga tacgcccaga cccttggtgg gacgtctcat tcaccagctt
+     5881 ctcacagaca ttggtcggta ccacccccag gccctcatct acccactgac agtggcttct
+     5941 aagtctacca cgacagcccg gcacaatgca gccaacaaga ttctgaagaa catgtgtgag
+     6001 cacagcaaca ccctggtcca gcaggccatg atggtgagcg aggagctgat ccgagtggcc
+     6061 atcctctggc atgagatgtg gcatgaaggc ctggaagagg catctcgttt gtactttggg
+     6121 gaaaggaacg tgaaaggcat gtttgaggtg ctggagccct tgcatgctat gatggaacgg
+     6181 ggcccccaga ctctgaagga aacatccttt aatcaggcct atggtcgaga tttaatggag
+     6241 gcccaagagt ggtgcaggaa gtacatgaaa tcagggaatg tcaaggacct cacccaagcc
+     6301 tgggacctct attatcatgt gttccgacga atctcaaagc agctgcctca gctcacatcc
+     6361 ttagagctgc aatatgtttc cccaaaactt ctgatgtgcc gggaccttga attggctgtg
+     6421 ccaggaacat atgaccccaa ccagccaatc attcgcattc agtccatagc accgtctttg
+     6481 caagtcatca catccaagca gaggccccgg aaattgacac ttatgggcag caacggacat
+     6541 gagtttgttt tccttctaaa aggccatgaa gatctgcgcc aggatgagcg tgtgatgcag
+     6601 ctcttcggcc tggttaacac ccttctggcc aatgacccaa catctcttcg gaaaaacctc
+     6661 agcatccaga gatacgctgt catcccttta tcgaccaact cgggcctcat tggctgggtt
+     6721 ccccactgtg acacactgca cgccctcatc cgggactaca gggagaagaa gaagatcctt
+     6781 ctcaacatcg agcatcgcat catgttgcgg atggctccgg actatgacca cttgactctg
+     6841 atgcagaagg tggaggtgtt tgagcatgcc gtcaataata cagctgggga cgacctggcc
+     6901 aagctgctgt ggctgaaaag ccccagctcc gaggtgtggt ttgaccgaag aaccaattat
+     6961 acccgttctt tagcggtcat gtcaatggtt gggtatattt taggcctggg agatagacac
+     7021 ccatccaacc tgatgctgga ccgtctgagt gggaagatcc tgcacattga ctttggggac
+     7081 tgctttgagg ttgctatgac ccgagagaag tttccagaga agattccatt tagactaaca
+     7141 agaatgttga ccaatgctat ggaggttaca ggcctggatg gcaactacag aatcacatgc
+     7201 cacacagtga tggaggtgct gcgagagcac aaggacagtg tcatggccgt gctggaagcc
+     7261 tttgtctatg accccttgct gaactggagg ctgatggaca caaataccaa aggcaacaag
+     7321 cgatcccgaa cgaggacgga ttcctactct gctggccagt cagtcgaaat tttggacggt
+     7381 gtggaacttg gagagccagc ccataagaaa acggggacca cagtgccaga atctattcat
+     7441 tctttcattg gagacggttt ggtgaaacca gaggccctaa ataagaaagc tatccagatt
+     7501 attaacaggg ttcgagataa gctcactggt cgggacttct ctcatgatga cactttggat
+     7561 gttccaacgc aagttgagct gctcatcaaa caagcgacat cccatgaaaa cctctgccag
+     7621 tgctatattg gctggtgccc tttctggtaa
+//
+LOCUS       KL                      3039 bp    DNA     linear   PRI 06-DEC-2026
+DEFINITION  Homo sapiens KL coding sequence, canonical transcript
+            ENST00000380099, from Ensembl GRCh38.
+ACCESSION   ENSG00000133116
+VERSION     ENSG00000133116
+DBLINK      Ensembl:ENSG00000133116
+            Ensembl:ENST00000380099
+KEYWORDS    aging hallmark; CDS; canonical transcript.
+SOURCE      Homo sapiens (human)
+  ORGANISM  Homo sapiens
+            Eukaryota; Metazoa; Chordata; Craniata; Vertebrata; Euteleostomi;
+            Mammalia; Eutheria; Euarchontoglires; Primates; Haplorrhini;
+            Catarrhini; Hominidae; Homo.
+COMMENT     Retrieved from Ensembl REST for the Enigma Engine BioKernel.
+            Simulation and research-planning use only. This record carries
+            sequence and provenance; it carries no protocol, reagent or dose.
+FEATURES             Location/Qualifiers
+     source          1..3039
+                     /organism="Homo sapiens"
+                     /db_xref="taxon:9606"
+                     /chromosome="13"
+                     /note="genomic locus
+                     chr13:33016416-33066143 strand + on
+                     GRCh38"
+     CDS             1..3039
+                     /gene="KL"
+                     /locus_tag="ENSG00000133116"
+                     /codon_start=1
+                     /transl_table=1
+                     /db_xref="Ensembl:ENST00000380099"
+                     /note="GC fraction 0.538"
+ORIGIN
+        1 atgcccgcca gcgccccgcc gcgccgcccg cggccgccgc cgccgtcgct gtcgctgctg
+       61 ctggtgctgc tgggcctggg cggccgccgc ctgcgtgcgg agccgggcga cggcgcgcag
+      121 acctgggccc gtttctcgcg gcctcctgcc cccgaggccg cgggcctctt ccagggcacc
+      181 ttccccgacg gcttcctctg ggccgtgggc agcgccgcct accagaccga gggcggctgg
+      241 cagcagcacg gcaagggtgc gtccatctgg gatacgttca cccaccaccc cctggcaccc
+      301 ccgggagact cccggaacgc cagtctgccg ttgggcgccc cgtcgccgct gcagcccgcc
+      361 accggggacg tagccagcga cagctacaac aacgtcttcc gcgacacgga ggcgctgcgc
+      421 gagctcgggg tcactcacta ccgcttctcc atctcgtggg cgcgagtgct ccccaatggc
+      481 agcgcgggcg tccccaaccg cgaggggctg cgctactacc ggcgcctgct ggagcggctg
+      541 cgggagctgg gcgtgcagcc cgtggtcacc ctgtaccact gggacctgcc ccagcgcctg
+      601 caggacgcct acggcggctg ggccaaccgc gccctggccg accacttcag ggattacgcg
+      661 gagctctgct tccgccactt cggcggtcag gtcaagtact ggatcaccat cgacaacccc
+      721 tacgtggtgg cctggcacgg ctacgccacc gggcgcctgg cccccggcat ccggggcagc
+      781 ccgcggctcg ggtacctggt ggcgcacaac ctcctcctgg ctcatgccaa agtctggcat
+      841 ctctacaata cttctttccg tcccactcag ggaggtcagg tgtccattgc cctaagctct
+      901 cactggatca atcctcgaag aatgaccgac cacagcatca aagaatgtca aaaatctctg
+      961 gactttgtac taggttggtt tgccaaaccc gtatttattg atggtgacta tcccgagagc
+     1021 atgaagaata acctttcatc tattctgcct gattttactg aatctgagaa aaagttcatc
+     1081 aaaggaactg ctgacttttt tgctctttgc tttggaccca ccttgagttt tcaacttttg
+     1141 gaccctcaca tgaagttccg ccaattggaa tctcccaacc tgaggcaact gctttcctgg
+     1201 attgaccttg aatttaacca tcctcaaata tttattgtgg aaaatggctg gtttgtctca
+     1261 gggaccacca agagagatga tgccaaatat atgtattacc tcaaaaagtt catcatggaa
+     1321 accttaaaag ccatcaagct ggatggggtg gatgtcatcg ggtataccgc atggtccctc
+     1381 atggatggtt tcgagtggca cagaggttac agcatcaggc gtggactctt ctatgttgac
+     1441 tttctaagcc aggacaagat gttgttgcca aagtcttcag ccttgttcta ccaaaagctg
+     1501 atagagaaaa atggcttccc tcctttacct gaaaatcagc ccctagaagg gacatttccc
+     1561 tgtgactttg cttggggagt tgttgacaac tacattcaag tagataccac tctgtctcag
+     1621 tttaccgacc tgaatgttta cctgtgggat gtccaccaca gtaaaaggct tattaaagtg
+     1681 gatggggttg tgaccaagaa gaggaaatcc tactgtgttg actttgctgc catccagccc
+     1741 cagatcgctt tactccagga aatgcacgtt acacattttc gcttctccct ggactgggcc
+     1801 ctgattctcc ctctgggtaa ccagtcccag gtgaaccaca ccatcctgca gtactatcgc
+     1861 tgcatggcca gcgagcttgt ccgtgtcaac atcaccccag tggtggccct gtggcagcct
+     1921 atggccccga accaaggact gccgcgcctc ctggccaggc agggcgcctg ggagaacccc
+     1981 tacactgccc tggcctttgc agagtatgcc cgactgtgct ttcaagagct cggccatcac
+     2041 gtcaagcttt ggataacgat gaatgagccg tatacaagga atatgacata cagtgctggc
+     2101 cacaaccttc tgaaggccca tgccctggct tggcatgtgt acaatgaaaa gtttaggcat
+     2161 gctcagaatg ggaaaatatc catagccttg caggctgatt ggatagaacc tgcctgccct
+     2221 ttctcccaaa aggacaaaga ggtggctgag agagttttgg aatttgacat tggctggctg
+     2281 gctgagccca ttttcggctc tggagattat ccatgggtga tgagggactg gctgaaccaa
+     2341 agaaacaatt ttcttcttcc ttatttcact gaagatgaaa aaaagctaat ccagggtacc
+     2401 tttgactttt tggctttaag ccattatacc accatccttg tagactcaga aaaagaagat
+     2461 ccaataaaat acaatgatta cctagaagtg caagaaatga ccgacatcac gtggctcaac
+     2521 tcccccagtc aggtggcggt agtgccctgg gggttgcgca aagtgctgaa ctggctgaag
+     2581 ttcaagtacg gagacctccc catgtacata atatccaatg gaatcgatga cgggctgcat
+     2641 gctgaggacg accagctgag ggtgtattat atgcagaatt acataaacga agctctcaaa
+     2701 gcccacatac tggatggtat caatctttgc ggatactttg cttattcgtt taacgaccgc
+     2761 acagctccga ggtttggcct ctatcgttat gctgcagatc agtttgagcc caaggcatcc
+     2821 atgaaacatt acaggaaaat tattgacagc aatggtttcc cgggcccaga aactctggaa
+     2881 agattttgtc cagaagaatt caccgtgtgt actgagtgca gtttttttca cacccgaaag
+     2941 tctttactgg ctttcatagc ttttctattt tttgcttcta ttatttctct ctcccttata
+     3001 ttttactact cgaagaaagg cagaagaagt tacaaatag
+//
+LOCUS       IGF1R                   4104 bp    DNA     linear   PRI 06-DEC-2026
+DEFINITION  Homo sapiens IGF1R coding sequence, canonical transcript
+            ENST00000650285, from Ensembl GRCh38.
+ACCESSION   ENSG00000140443
+VERSION     ENSG00000140443
+DBLINK      Ensembl:ENSG00000140443
+            Ensembl:ENST00000650285
+KEYWORDS    aging hallmark; CDS; canonical transcript.
+SOURCE      Homo sapiens (human)
+  ORGANISM  Homo sapiens
+            Eukaryota; Metazoa; Chordata; Craniata; Vertebrata; Euteleostomi;
+            Mammalia; Eutheria; Euarchontoglires; Primates; Haplorrhini;
+            Catarrhini; Hominidae; Homo.
+COMMENT     Retrieved from Ensembl REST for the Enigma Engine BioKernel.
+            Simulation and research-planning use only. This record carries
+            sequence and provenance; it carries no protocol, reagent or dose.
+FEATURES             Location/Qualifiers
+     source          1..4104
+                     /organism="Homo sapiens"
+                     /db_xref="taxon:9606"
+                     /chromosome="15"
+                     /note="genomic locus
+                     chr15:98648539-98964530 strand + on
+                     GRCh38"
+     CDS             1..4104
+                     /gene="IGF1R"
+                     /locus_tag="ENSG00000140443"
+                     /codon_start=1
+                     /transl_table=1
+                     /db_xref="Ensembl:ENST00000650285"
+                     /note="GC fraction 0.5509"
+ORIGIN
+        1 atgaagtctg gctccggagg agggtccccg acctcgctgt gggggctcct gtttctctcc
+       61 gccgcgctct cgctctggcc gacgagtgga gaaatctgcg ggccaggcat cgacatccgc
+      121 aacgactatc agcagctgaa gcgcctggag aactgcacgg tgatcgaggg ctacctccac
+      181 atcctgctca tctccaaggc cgaggactac cgcagctacc gcttccccaa gctcacggtc
+      241 attaccgagt acttgctgct gttccgagtg gctggcctcg agagcctcgg agacctcttc
+      301 cccaacctca cggtcatccg cggctggaaa ctcttctaca actacgccct ggtcatcttc
+      361 gagatgacca atctcaagga tattgggctt tacaacctga ggaacattac tcggggggcc
+      421 atcaggattg agaaaaatgc tgacctctgt tacctctcca ctgtggactg gtccctgatc
+      481 ctggatgcgg tgtccaataa ctacattgtg gggaataagc ccccaaagga atgtggggac
+      541 ctgtgtccag ggaccatgga ggagaagccg atgtgtgaga agaccaccat caacaatgag
+      601 tacaactacc gctgctggac cacaaaccgc tgccagaaaa tgtgcccaag cacgtgtggg
+      661 aagcgggcgt gcaccgagaa caatgagtgc tgccaccccg agtgcctggg cagctgcagc
+      721 gcgcctgaca acgacacggc ctgtgtagct tgccgccact actactatgc cggtgtctgt
+      781 gtgcctgcct gcccgcccaa cacctacagg tttgagggct ggcgctgtgt ggaccgtgac
+      841 ttctgcgcca acatcctcag cgccgagagc agcgactccg aggggtttgt gatccacgac
+      901 ggcgagtgca tgcaggagtg cccctcgggc ttcatccgca acggcagcca gagcatgtac
+      961 tgcatccctt gtgaaggtcc ttgcccgaag gtctgtgagg aagaaaagaa aacaaagacc
+     1021 attgattctg ttacttctgc tcagatgctc caaggatgca ccatcttcaa gggcaatttg
+     1081 ctcattaaca tccgacgggg gaataacatt gcttcagagc tggagaactt catggggctc
+     1141 atcgaggtgg tgacgggcta cgtgaagatc cgccattctc atgccttggt ctccttgtcc
+     1201 ttcctaaaaa accttcgcct catcctagga gaggagcagc tagaagggaa ttactccttc
+     1261 tacgtcctcg acaaccagaa cttgcagcaa ctgtgggact gggaccaccg caacctgacc
+     1321 atcaaagcag ggaaaatgta ctttgctttc aatcccaaat tatgtgtttc cgaaatttac
+     1381 cgcatggagg aagtgacggg gactaaaggg cgccaaagca aaggggacat aaacaccagg
+     1441 aacaacgggg agagagcctc ctgtgaaagt gacgtcctgc atttcacctc caccaccacg
+     1501 tcgaagaatc gcatcatcat aacctggcac cggtaccggc cccctgacta cagggatctc
+     1561 atcagcttca ccgtttacta caaggaagca ccctttaaga atgtcacaga gtatgatggg
+     1621 caggatgcct gcggctccaa cagctggaac atggtggacg tggacctccc gcccaacaag
+     1681 gacgtggagc ccggcatctt actacatggg ctgaagccct ggactcagta cgccgtttac
+     1741 gtcaaggctg tgaccctcac catggtggag aacgaccata tccgtggggc caagagtgag
+     1801 atcttgtaca ttcgcaccaa tgcttcagtt ccttccattc ccttggacgt tctttcagca
+     1861 tcgaactcct cttctcagtt aatcgtgaag tggaaccctc cctctctgcc caacggcaac
+     1921 ctgagttact acattgtgcg ctggcagcgg cagcctcagg acggctacct ttaccggcac
+     1981 aattactgct ccaaagacaa aatccccatc aggaagtatg ccgacggcac catcgacatt
+     2041 gaggaggtca cagagaaccc caagactgag gtgtgtggtg gggagaaagg gccttgctgc
+     2101 gcctgcccca aaactgaagc cgagaagcag gccgagaagg aggaggctga ataccgcaaa
+     2161 gtctttgaga atttcctgca caactccatc ttcgtgccca gacctgaaag gaagcggaga
+     2221 gatgtcatgc aagtggccaa caccaccatg tccagccgaa gcaggaacac cacggccgca
+     2281 gacacctaca acatcaccga cccggaagag ctggagacag agtacccttt ctttgagagc
+     2341 agagtggata acaaggagag aactgtcatt tctaaccttc ggcctttcac attgtaccgc
+     2401 atcgatatcc acagctgcaa ccacgaggct gagaagctgg gctgcagcgc ctccaacttc
+     2461 gtctttgcaa ggactatgcc cgcagaagga gcagatgaca ttcctgggcc agtgacctgg
+     2521 gagccaaggc ctgaaaactc catcttttta aagtggccgg aacctgagaa tcccaatgga
+     2581 ttgattctaa tgtatgaaat aaaatacgga tcacaagttg aggatcagcg agaatgtgtg
+     2641 tccagacagg aatacaggaa gtatggaggg gccaagctaa accggctaaa cccggggaac
+     2701 tacacagccc ggattcaggc cacatctctc tctgggaatg ggtcgtggac agatcctgtg
+     2761 ttcttctatg tccaggccaa aacaggatat gaaaacttca tccatctgat catcgctctg
+     2821 cccgtcgctg tcctgttgat cgtgggaggg ttggtgatta tgctgtacgt cttccataga
+     2881 aagagaaata acagcaggct ggggaatgga gtgctgtatg cctctgtgaa cccggagtac
+     2941 ttcagcgctg ctgatgtgta cgttcctgat gagtgggagg tggctcggga gaagatcacc
+     3001 atgagccggg aacttgggca ggggtcgttt gggatggtct atgaaggagt tgccaagggt
+     3061 gtggtgaaag atgaacctga aaccagagtg gccattaaaa cagtgaacga ggccgcaagc
+     3121 atgcgtgaga ggattgagtt tctcaacgaa gcttctgtga tgaaggagtt caattgtcac
+     3181 catgtggtgc gattgctggg tgtggtgtcc caaggccagc caacactggt catcatggaa
+     3241 ctgatgacac ggggcgatct caaaagttat ctccggtctc tgaggccaga aatggagaat
+     3301 aatccagtcc tagcacctcc aagcctgagc aagatgattc agatggccgg agagattgca
+     3361 gacggcatgg catacctcaa cgccaataag ttcgtccaca gagaccttgc tgcccggaat
+     3421 tgcatggtag ccgaagattt cacagtcaaa atcggagatt ttggtatgac gcgagatatc
+     3481 tatgagacag actattaccg gaaaggaggg aaagggctgc tgcccgtgcg ctggatgtct
+     3541 cctgagtccc tcaaggatgg agtcttcacc acttactcgg acgtctggtc cttcggggtc
+     3601 gtcctctggg agatcgccac actggccgag cagccctacc agggcttgtc caacgagcaa
+     3661 gtccttcgct tcgtcatgga gggcggcctt ctggacaagc cagacaactg tcctgacatg
+     3721 ctgtttgaac tgatgcgcat gtgctggcag tataacccca agatgaggcc ttccttcctg
+     3781 gagatcatca gcagcatcaa agaggagatg gagcctggct tccgggaggt ctccttctac
+     3841 tacagcgagg agaacaagct gcccgagccg gaggagctgg acctggagcc agagaacatg
+     3901 gagagcgtcc ccctggaccc ctcggcctcc tcgtcctccc tgccactgcc cgacagacac
+     3961 tcaggacaca aggccgagaa cggccccggc cctggggtgc tggtcctccg cgccagcttc
+     4021 gacgagagac agccttacgc ccacatgaac gggggccgca agaacgagcg ggccttgccg
+     4081 ctgccccagt cttcgacctg ctga
+//
+LOCUS       NFE2L2                  1818 bp    DNA     linear   PRI 06-DEC-2026
+DEFINITION  Homo sapiens NFE2L2 coding sequence, canonical transcript
+            ENST00000397062, from Ensembl GRCh38.
+ACCESSION   ENSG00000116044
+VERSION     ENSG00000116044
+DBLINK      Ensembl:ENSG00000116044
+            Ensembl:ENST00000397062
+KEYWORDS    aging hallmark; CDS; canonical transcript.
+SOURCE      Homo sapiens (human)
+  ORGANISM  Homo sapiens
+            Eukaryota; Metazoa; Chordata; Craniata; Vertebrata; Euteleostomi;
+            Mammalia; Eutheria; Euarchontoglires; Primates; Haplorrhini;
+            Catarrhini; Hominidae; Homo.
+COMMENT     Retrieved from Ensembl REST for the Enigma Engine BioKernel.
+            Simulation and research-planning use only. This record carries
+            sequence and provenance; it carries no protocol, reagent or dose.
+FEATURES             Location/Qualifiers
+     source          1..1818
+                     /organism="Homo sapiens"
+                     /db_xref="taxon:9606"
+                     /chromosome="2"
+                     /note="genomic locus
+                     chr2:177218667-177392756 strand - on
+                     GRCh38"
+     CDS             1..1818
+                     /gene="NFE2L2"
+                     /locus_tag="ENSG00000116044"
+                     /codon_start=1
+                     /transl_table=1
+                     /db_xref="Ensembl:ENST00000397062"
+                     /note="GC fraction 0.4307"
+ORIGIN
+        1 atgatggact tggagctgcc gccgccggga ctcccgtccc agcaggacat ggatttgatt
+       61 gacatacttt ggaggcaaga tatagatctt ggagtaagtc gagaagtatt tgacttcagt
+      121 cagcgacgga aagagtatga gctggaaaaa cagaaaaaac ttgaaaagga aagacaagaa
+      181 caactccaaa aggagcaaga gaaagccttt ttcgctcagt tacaactaga tgaagagaca
+      241 ggtgaatttc tcccaattca gccagcccag cacatccagt cagaaaccag tggatctgcc
+      301 aactactccc aggttgccca cattcccaaa tcagatgctt tgtactttga tgactgcatg
+      361 cagcttttgg cgcagacatt cccgtttgta gatgacaatg aggtttcttc ggctacgttt
+      421 cagtcacttg ttcctgatat tcccggtcac atcgagagcc cagtcttcat tgctactaat
+      481 caggctcagt cacctgaaac ttctgttgct caggtagccc ctgttgattt agacggtatg
+      541 caacaggaca ttgagcaagt ttgggaggag ctattatcca ttcctgagtt acagtgtctt
+      601 aatattgaaa atgacaagct ggttgagact accatggttc caagtccaga agccaaactg
+      661 acagaagttg acaattatca tttttactca tctataccct caatggaaaa agaagtaggt
+      721 aactgtagtc cacattttct taatgctttt gaggattcct tcagcagcat cctctccaca
+      781 gaagacccca accagttgac agtgaactca ttaaattcag atgccacagt caacacagat
+      841 tttggtgatg aattttattc tgctttcata gctgagccca gtatcagcaa cagcatgccc
+      901 tcacctgcta ctttaagcca ttcactctct gaacttctaa atgggcccat tgatgtttct
+      961 gatctatcac tttgcaaagc tttcaaccaa aaccaccctg aaagcacagc agaattcaat
+     1021 gattctgact ccggcatttc actaaacaca agtcccagtg tggcatcacc agaacactca
+     1081 gtggaatctt ccagctatgg agacacacta cttggcctca gtgattctga agtggaagag
+     1141 ctagatagtg cccctggaag tgtcaaacag aatggtccta aaacaccagt acattcttct
+     1201 ggggatatgg tacaaccctt gtcaccatct caggggcaga gcactcacgt gcatgatgcc
+     1261 caatgtgaga acacaccaga gaaagaattg cctgtaagtc ctggtcatcg gaaaacccca
+     1321 ttcacaaaag acaaacattc aagccgcttg gaggctcatc tcacaagaga tgaacttagg
+     1381 gcaaaagctc tccatatccc attccctgta gaaaaaatca ttaacctccc tgttgttgac
+     1441 ttcaacgaaa tgatgtccaa agagcagttc aatgaagctc aacttgcatt aattcgggat
+     1501 atacgtagga ggggtaagaa taaagtggct gctcagaatt gcagaaaaag aaaactggaa
+     1561 aatatagtag aactagagca agatttagat catttgaaag atgaaaaaga aaaattgctc
+     1621 aaagaaaaag gagaaaatga caaaagcctt cacctactga aaaaacaact cagcacctta
+     1681 tatctcgaag ttttcagcat gctacgtgat gaagatggaa aaccttattc tcctagtgaa
+     1741 tactccctgc agcaaacaag agatggcaat gttttccttg ttcccaaaag taagaagcca
+     1801 gatgttaaga aaaactag
+//
+LOCUS       PRKAA1                  1680 bp    DNA     linear   PRI 06-DEC-2026
+DEFINITION  Homo sapiens PRKAA1 coding sequence, canonical transcript
+            ENST00000397128, from Ensembl GRCh38.
+ACCESSION   ENSG00000132356
+VERSION     ENSG00000132356
+DBLINK      Ensembl:ENSG00000132356
+            Ensembl:ENST00000397128
+KEYWORDS    aging hallmark; CDS; canonical transcript.
+SOURCE      Homo sapiens (human)
+  ORGANISM  Homo sapiens
+            Eukaryota; Metazoa; Chordata; Craniata; Vertebrata; Euteleostomi;
+            Mammalia; Eutheria; Euarchontoglires; Primates; Haplorrhini;
+            Catarrhini; Hominidae; Homo.
+COMMENT     Retrieved from Ensembl REST for the Enigma Engine BioKernel.
+            Simulation and research-planning use only. This record carries
+            sequence and provenance; it carries no protocol, reagent or dose.
+FEATURES             Location/Qualifiers
+     source          1..1680
+                     /organism="Homo sapiens"
+                     /db_xref="taxon:9606"
+                     /chromosome="5"
+                     /note="genomic locus
+                     chr5:40759389-40798374 strand - on
+                     GRCh38"
+     CDS             1..1680
+                     /gene="PRKAA1"
+                     /locus_tag="ENSG00000132356"
+                     /codon_start=1
+                     /transl_table=1
+                     /db_xref="Ensembl:ENST00000397128"
+                     /note="GC fraction 0.4149"
+ORIGIN
+        1 atgcgcagac tcagttcctg gagaaagatg gcgacagccg agaagcagaa acacgacggg
+       61 cgggtgaaga tcggccacta cattctgggt gacacgctgg gggtcggcac cttcggcaaa
+      121 gtgaaggttg gcaaacatga attgactggg cataaagtag ctgtgaagat actcaatcga
+      181 cagaagattc ggagccttga tgtggtagga aaaatccgca gagaaattca gaacctcaag
+      241 cttttcaggc atcctcatat aattaaactg taccaggtca tcagtacacc atctgatatt
+      301 ttcatggtga tggaatatgt ctcaggagga gagctatttg attatatctg taagaatgga
+      361 aggctggatg aaaaagaaag tcggcgtctg ttccaacaga tcctttctgg tgtggattat
+      421 tgtcacaggc atatggtggt ccatagagat ttgaaacctg aaaatgtcct gcttgatgca
+      481 cacatgaatg caaagatagc tgattttggt ctttcaaaca tgatgtcaga tggtgaattt
+      541 ttaagaacaa gttgtggctc acccaactat gctgcaccag aagtaatttc aggaagattg
+      601 tatgcaggcc cagaggtaga tatatggagc agtggggtta ttctctatgc tttattatgt
+      661 ggaacccttc catttgatga tgaccatgtg ccaactcttt ttaagaagat atgtgatggg
+      721 atcttctata cccctcaata tttaaatcct tctgtgatta gccttttgaa acatatgctg
+      781 caggtggatc ccatgaagag ggccacaatc aaagatatca gggaacatga atggtttaaa
+      841 caggaccttc caaaatatct ctttcctgag gatccatcat atagttcaac catgattgat
+      901 gatgaagcct taaaagaagt atgtgaaaag tttgagtgct cagaagagga agttctcagc
+      961 tgtctttaca acagaaatca ccaggatcct ttggcagttg cctaccatct cataatagat
+     1021 aacaggagaa taatgaatga agccaaagat ttctatttgg cgacaagccc acctgattct
+     1081 tttcttgatg atcatcacct gactcggccc catcctgaaa gagtaccatt cttggttgct
+     1141 gaaacaccaa gggcacgcca tacccttgat gaattaaatc cacagaaatc caaacaccaa
+     1201 ggtgtaagga aagcaaaatg gcatttagga attagaagtc aaagtcgacc aaatgatatt
+     1261 atggcagaag tatgtagagc aatcaaacaa ttggattatg aatggaaggt tgtaaaccca
+     1321 tattatttgc gtgtacgaag gaagaatcct gtgacaagca cttactccaa aatgagtcta
+     1381 cagttatacc aagtggatag tagaacttat ctactggatt tccgtagtat tgatgatgaa
+     1441 attacagaag ccaaatcagg gactgctact ccacagagat cgggatcagt tagcaactat
+     1501 cgatcttgcc aaaggagtga ttcagatgct gaggctcaag gaaaatcctc agaagtttct
+     1561 cttacctcat ctgtgacctc acttgactct tctcctgttg acctaactcc aagacctgga
+     1621 agtcacacaa tagaattttt tgagatgtgt gcaaatctaa ttaaaattct tgcacaataa
+//

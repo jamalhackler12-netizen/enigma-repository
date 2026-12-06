@@ -1,0 +1,207 @@
+#!/usr/bin/env python3
+"""Generate HANDOFF.json: the machine-readable state of the bio kernel.
+
+Every number here is computed from the live code and the ledger on disk, not
+transcribed. Regenerate it after any change; a stale manifest is worse than no
+manifest, so it carries its own generation timestamp and the commit-independent
+checksums of the assets it describes.
+
+This file is the handoff surface between the BioKernel dataset and any agent
+that needs to observe it -- the Enigma Liaison in particular. It is metadata
+about the data: tier counts, scales, cardinalities, scope, ledger state. It
+contains no credentials and no sequence payloads.
+"""
+
+import hashlib
+import json
+import os
+import subprocess
+import sys
+import time
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+
+from enigma_engine import biodata, biokernel, bioatlas          # noqa: E402
+from enigma_engine.bioingest import IngestionEngine             # noqa: E402
+
+LEDGER = os.path.join(HERE, "ledger", "ingest.jsonl")
+
+
+def sha256(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as fh:
+        for chunk in iter(lambda: fh.read(65536), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def main():
+    C = bioatlas.PAPER_CIRCUMFERENCE
+    reg = biodata.build_registry(seed=0, n_off_target_guides=40, n_base_edits=400)
+    hybrid = biokernel.build_hybrid(n_simulated=2000, seed=0)
+    eng = IngestionEngine(LEDGER)
+
+    spaces = {
+        "5nnk_protein": bioatlas.library_space("protein", with_pam=False),
+        "5nnk_dna": bioatlas.library_space("dna", with_pam=False),
+        "5nnk_protein_x_pam": bioatlas.library_space("protein"),
+        "variant_x_pam_x_protospacer": bioatlas.variant_pam_protospacer_space(),
+        "extended_33pos_33state": bioatlas.extended_library_space(33),
+    }
+
+    assets = {}
+    adir = os.path.join(HERE, "enigma_engine", "assets")
+    for name in sorted(os.listdir(adir)):
+        p = os.path.join(adir, name)
+        if os.path.isfile(p):
+            assets[name] = {"bytes": os.path.getsize(p), "sha256": sha256(p)}
+
+    try:
+        tests = subprocess.run([sys.executable, "-m", "pytest", "tests/", "-q",
+                                "--no-header", "-p", "no:cacheprovider"],
+                               cwd=HERE, capture_output=True, text=True, timeout=600)
+        last = [l for l in tests.stdout.strip().split("\n") if l.strip()][-1]
+        test_state = {"passed": "passed" in last and tests.returncode == 0,
+                      "summary": last.strip()}
+    except Exception as exc:
+        test_state = {"passed": None, "summary": f"not run: {type(exc).__name__}: {exc}"}
+
+    manifest = {
+        "manifest_version": "1.0",
+        "package": "enigma_engine biokernel",
+        "package_version": "1.3.0",
+        "generated_at_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        "notice": biokernel.SIMULATION_NOTICE,
+
+        "schemas": {
+            "nuclease_sequence_activity": {
+                "module": "biokernel.py", "record": "SequenceActivityRecord",
+                "scale": "relative_activity", "units": "unitless 0-1",
+                "direction": "higher_is_better",
+            },
+            "off_target": {
+                "module": "biodata.py", "record": "OffTargetRecord",
+                "scale": "relative_activity", "units": "unitless 0-1",
+                "direction": "higher_is_better",
+                "curated_tier": "empty_by_design",
+                "reason": biodata.NO_CURATED_NOTES["off_target"],
+            },
+            "base_edit": {
+                "module": "biodata.py", "record": "BaseEditRecord",
+                "scale": "edit_fraction", "units": "fraction",
+                "direction": "higher_is_better",
+                "window_protospacer_positions": list(biokernel.BASE_EDIT_WINDOW),
+            },
+            "prime_edit": {
+                "module": "biodata.py", "record": "PrimeEditRecord",
+                "scale": "edit_fraction", "units": "fraction",
+                "direction": "higher_is_better",
+                "curated_tier": "empty_by_design",
+                "reason": biodata.NO_CURATED_NOTES["prime_edit"],
+            },
+            "detection": {
+                "module": "biodata.py", "record": "DetectionRecord",
+                "scale": "log10_molar_lod", "units": "log10 M",
+                "direction": "lower_is_better",
+                "curated_tier": "six_reported_limits_of_detection",
+            },
+        },
+
+        "scales": {k: {"label": v.label, "units": v.units, "lo": v.lo, "hi": v.hi,
+                       "direction": v.direction}
+                   for k, v in biodata.SCALES.items()},
+        "scale_policy": ("Collections on different scales are never pooled. "
+                         "DatasetRegistry.assert_comparable() raises instead."),
+
+        "tier_weights": dict(biokernel.TIER_WEIGHTS),
+        "tier_policy": ("curated = transcribed from a paper; supplied = the operator's "
+                        "own data; simulated = engine output. A number is reported with "
+                        "the tier it came from."),
+
+        "registry": reg.provenance(),
+        "registry_counts": reg.counts(),
+        "registry_empty_by_design": reg.summary()["empty_by_design"],
+
+        "hybrid_dataset": {
+            "counts": hybrid.counts(),
+            "provenance": hybrid.provenance(),
+            "curated_conditioning": hybrid.has_curated_conditioning,
+        },
+
+        "spaces": {
+            name: {
+                "cells": str(sp.size),
+                "cells_sci": f"{sp.size:.4E}",
+                "slots": sp.n_slots,
+                "addressable": True,
+                "enumerable": sp.size <= 10 ** 9,
+                "hamming_ball_r1": str(sp.hamming_ball_size(1)),
+                "hamming_ball_r3": str(sp.hamming_ball_size(3)),
+            }
+            for name, sp in spaces.items()
+        },
+        "space_policy": ("Cardinality is not coverage. Spaces are addressed, never "
+                         "stored. CoverageLedger reports the true fraction scored."),
+
+        "circumference": {
+            "name": C.name,
+            "kinds": {k: list(C.members(k)) for k in C.kinds()},
+            "counts": {k: len(C.members(k)) for k in C.kinds()},
+            "kind_sources": {k: C.kind_source(k) for k in C.kinds()},
+            "undeclared_kinds": C.undeclared_kinds(),
+            "excluded": C.excluded_kinds(),
+            "sources": list(C.sources),
+        },
+
+        "atlas": {
+            "lexicon_terms": len(bioatlas.ATLAS_LEXICON),
+            "lexicon_kinds": bioatlas.ATLAS_LEXICON.kinds(),
+            "almanac_constants": len(bioatlas.ATLAS_ALMANAC),
+            "almanac_by_kind": {
+                kind: [c.key for c in bioatlas.ATLAS_ALMANAC.by_kind(kind)]
+                for kind in ("reported", "structural", "derived", "engine_default")
+            },
+            "catalog_works": {
+                k: {"citation": bioatlas.ATLAS_CATALOG.citation(k),
+                    "peer_reviewed": bioatlas.ATLAS_CATALOG.get(k).peer_reviewed,
+                    "taken": list(bioatlas.ATLAS_CATALOG.get(k).taken)}
+                for k in bioatlas.ATLAS_CATALOG.keys()
+            },
+        },
+
+        "ingestion": {
+            "status": eng.status(),
+            "sequence_lengths_bp": {k: len(v) for k, v in eng.sequences().items()},
+            "total_real_bp": sum(len(v) for v in eng.sequences().values()),
+            "growing_frontier": "literature_subject",
+            "static_frontier": "gene_symbol (idempotent; re-running ingests nothing)",
+            "ledger_policy": ("append-only JSON Lines; never edited, truncated or "
+                              "reordered. The copy in this repo is a snapshot."),
+        },
+
+        "assets": assets,
+        "tests": test_state,
+
+        "open_seams": [
+            "biokernel._engine_guide_score probes crispr.score_guide then "
+            "crispr.guide_score; add your scorer's name to that tuple to use it.",
+            "lateral.py and the HUD are untouched: rank_candidates, member_spread, "
+            "Lexicon.define and Circumference.check are the natural hooks.",
+            "12 CDS is not a genome: these sequences are design substrate, not a "
+            "specificity search.",
+        ],
+    }
+
+    out = os.path.join(HERE, "HANDOFF.json")
+    with open(out, "w", encoding="utf-8") as fh:
+        json.dump(manifest, fh, indent=1, sort_keys=False, default=str)
+        fh.write("\n")
+    print(json.dumps({"written": out, "bytes": os.path.getsize(out),
+                      "tests": test_state["summary"],
+                      "ledger_items": manifest["ingestion"]["status"]["unique_items"],
+                      "real_bp": manifest["ingestion"]["total_real_bp"]}, indent=1))
+
+
+if __name__ == "__main__":
+    main()

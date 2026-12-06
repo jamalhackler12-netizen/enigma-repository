@@ -1,0 +1,16 @@
+nuclease,pam_motif,pam_side,pam_len,spacer_len,seed_len,cut_offset,notes,source
+SpCas9,NGG,3prime,3,20,10,-3,canonical blunt cut 3 bp 5' of PAM,zheng2024
+SpCas9-VQR,NGA,3prime,3,20,10,-3,PAM-relaxed SpCas9 variant,zheng2024
+SaCas9,NNGRRT,3prime,6,21,10,-3,compact nuclease,zheng2024
+SlugCas9-WT,NNGG,3prime,4,20,10,-3,very weak NNAG, no detectable NNAA/NNAT/NNAC,cheng2026
+SlugCas9-SWEAR,NNAN,3prime,4,20,10,-3,active NNAA/NNAC/NNAG,cheng2026
+SlugCas9-GWQRR,NNAN,3prime,4,20,10,-3,active NNAA/NNAT,cheng2026
+SlugCas9-VGRTR,NNAN,3prime,4,20,10,-3,active NNAA/NNAG,cheng2026
+SlugCas9-GRRCR,NNAN,3prime,4,20,10,-3,strong across all four NNAN PAMs,cheng2026
+SlugCas9-ADRRK,NNAN,3prime,4,20,10,-3,strong across all four NNAN PAMs,cheng2026
+SlugCas9-SDRTR,NNAN,3prime,4,20,10,-3,moderate across all four NNAN PAMs,cheng2026
+SlugCas9-SQRTR,NNAN,3prime,4,20,10,-3,moderate across all four NNAN PAMs,cheng2026
+SlugCas9-ADRTR,NNAN,3prime,4,20,10,-3,moderate across all four NNAN PAMs,cheng2026
+SlugCas9-NWMKW,NNAN,3prime,4,20,10,-3,PAM-selective,cheng2026
+SlugCas9-NGQRR,NNAN,3prime,4,20,10,-3,PAM-selective,cheng2026
+AsCas12a,TTTV,5prime,4,23,8,18,staggered cut,zheng2024
