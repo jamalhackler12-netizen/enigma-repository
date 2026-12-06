@@ -91,7 +91,7 @@ report it to the person and do not use it.
 ## Checks before you touch anything
 
 ```bash
-python -m pytest tests/ -q          # 161 tests
+python -m pytest tests/ -q          # count in HANDOFF.json, not here
 python3 ingest_runner.py status     # ledger state
 python3 make_handoff.py             # regenerate HANDOFF.json
 ```

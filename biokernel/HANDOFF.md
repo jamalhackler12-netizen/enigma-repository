@@ -10,7 +10,7 @@ any change, because a stale manifest is worse than no manifest.
 ## What this is
 
 A hybrid sequence–activity dataset and scoring kernel for the Enigma Engine,
-built against five papers. Package version 1.3.0, 161 tests passing.
+built against five papers. Package version 1.3.0. For the test count read `HANDOFF.json` (`tests.summary`), which is computed; prose figures drift.
 
 | Layer | Module | What it holds |
 | --- | --- | --- |

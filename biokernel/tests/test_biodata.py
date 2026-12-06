@@ -389,6 +389,36 @@ def test_registry_csv_refuses_an_empty_collection():
             reg.to_csv("prime_edit", os.path.join(d, "pe.csv"))
 
 
+def test_curated_absence_is_distinct_from_an_empty_collection():
+    """A populated collection can still have no curated tier.
+
+    off_target carries a thousand simulated rows and zero curated ones, so it is
+    not `empty_by_design`; reporting only that key would let a reader conclude
+    there is one honest absence when there are two.
+    """
+    reg = build_registry(seed=7, n_off_target_guides=8, n_base_edits=20)
+    s = reg.summary()
+    assert list(s["empty_by_design"]) == ["prime_edit"]
+    assert set(s["curated_absent_by_design"]) == {"off_target", "prime_edit"}
+
+    # off_target is populated, which is exactly why it is not "empty"
+    assert len(reg.get("off_target")) > 0
+    assert reg.counts()["off_target"][Tier.CURATED] == 0
+
+    # every listed absence carries its stated reason, not a bare flag
+    for name, reason in s["curated_absent_by_design"].items():
+        assert reason == NO_CURATED_NOTES[name]
+        assert len(reason) > 80
+
+
+def test_curated_absence_excludes_collections_that_have_a_curated_tier():
+    reg = build_registry(seed=8, n_off_target_guides=4, n_base_edits=20)
+    absent = reg.curated_absent_by_design()
+    assert "detection" not in absent      # six reported limits of detection
+    assert "base_edit" not in absent      # window geometry priors
+    assert reg.counts()["detection"][Tier.CURATED] == 6
+
+
 def test_registry_summary_lists_empty_by_design():
     reg = build_registry(seed=6, n_off_target_guides=2, n_base_edits=10)
     s = reg.summary()

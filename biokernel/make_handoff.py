@@ -122,6 +122,9 @@ def main():
         "registry": reg.provenance(),
         "registry_counts": reg.counts(),
         "registry_empty_by_design": reg.summary()["empty_by_design"],
+        # A collection can be populated and still have no curated tier. Both
+        # keys are reported so neither absence can be missed.
+        "registry_curated_absent_by_design": reg.summary()["curated_absent_by_design"],
 
         "hybrid_dataset": {
             "counts": hybrid.counts(),
@@ -171,6 +174,11 @@ def main():
         },
 
         "ingestion": {
+            # A fresh clone has no ledger at all, which reads identically to a
+            # ledger that exists and holds nothing unless the two are separated.
+            # The Engine session hit exactly this and reported "0 bytes, 0 items".
+            "ledger_present_in_this_checkout": os.path.exists(LEDGER),
+            "ledger_absent_is_expected_in_a_clone": True,
             "status": eng.status(),
             "sequence_lengths_bp": {k: len(v) for k, v in eng.sequences().items()},
             "total_real_bp": sum(len(v) for v in eng.sequences().values()),
@@ -182,6 +190,37 @@ def main():
 
         "assets": assets,
         "tests": test_state,
+
+        # Cross-checks run by the Engine session against this dataset. Recorded
+        # as reported there and NOT verified here, which is why each line names
+        # its origin. This dataset consumes no ORF-character verdict and
+        # surfaces none, so there is nothing here to pin to an Engine version.
+        "interlock": {
+            "genome_py_validation": {
+                "reported_by": "Engine session",
+                "verified_here": False,
+                "records": 12,
+                "bases": 38775,
+                "warnings": 0,
+                "dropped_lines": 0,
+                "cds_lengths_divisible_by_three": True,
+                "engine_commit": "c973243",
+                "note": "orf_character gained declared=; genome.declared_coding reads "
+                        "a CDS feature or record keywords rather than the bases. "
+                        "Before that commit the ORF heuristic asserted a "
+                        "retrotransposon ORF for TERT, KL and IGF1R, because every "
+                        "CDS record satisfies its premises by construction.",
+            },
+            "orf_character_consumed_here": False,
+            "canary_and_credential_scan": {
+                "reported_by": "Engine session",
+                "verified_here": False,
+                "prose_canary_hits": 0,
+                "canaries_checked": 38,
+                "credential_findings": 0,
+                "scope": "tree and history",
+            },
+        },
 
         "open_seams": [
             "biokernel._engine_guide_score probes crispr.score_guide then "

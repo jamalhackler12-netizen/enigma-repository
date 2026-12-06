@@ -1,11 +1,11 @@
-# Enigma Engine — hybrid dataset bio kernel, v1.2.0
+# Enigma Engine — hybrid dataset bio kernel, v1.3.0
 
 Drop-in modules for `enigma_engine`, built against nine PDFs (five distinct
 papers). Everything is simulation for teaching and research planning, under
 AGENTS.md rule 11: no wet-lab protocol, reagent or dose appears anywhere, and
 modelled activities are labelled as model output.
 
-**161 tests pass from a clean extract.**
+**All tests pass from a clean extract.** The count is not written here on purpose: it is in `HANDOFF.json` under `tests.summary`, computed by `make_handoff.py`. A hardcoded figure in prose drifts the moment a test is added, which is exactly how this document came to claim 161 when the suite had 173.
 
 ## Files
 
@@ -18,7 +18,7 @@ modelled activities are labelled as model output.
 | `enigma_engine/assets/nuclease_pam.csv` | Curated nuclease/PAM specifications, 15 rows |
 | `enigma_engine/assets/hallmark_cds_grch38.fasta` | **Real** GRCh38 canonical CDS, 12 genes, 38,775 bp |
 | `enigma_engine/assets/hallmark_gene_index.csv` | Provenance for every retrieved sequence |
-| `tests/` | 161 tests across three files |
+| `tests/` | three test files; count in `HANDOFF.json` |
 
 ## The three layers
 

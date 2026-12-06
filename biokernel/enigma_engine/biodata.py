@@ -963,6 +963,23 @@ class DatasetRegistry:
                 writer.writerow({k: _flatten(v) for k, v in d.items()})
         return path
 
+    def curated_absent_by_design(self) -> Dict[str, str]:
+        """Collections whose CURATED tier is absent for a stated reason.
+
+        Distinct from `empty_by_design`, which lists collections that hold no
+        records at all. A collection can be well populated and still have no
+        curated tier: `off_target` carries a thousand simulated rows and zero
+        curated ones, because no off-target call set exists in the source
+        papers. Reporting only `empty_by_design` lets a reader conclude there
+        is one honest absence when there are two.
+        """
+        out: Dict[str, str] = {}
+        for name, rows in self._collections.items():
+            curated = sum(1 for r in rows if getattr(r, "tier", None) == Tier.CURATED)
+            if curated == 0 and name in NO_CURATED_NOTES:
+                out[name] = NO_CURATED_NOTES[name]
+        return out
+
     def summary(self) -> Dict[str, object]:
         return {
             "collections": self.names(),
@@ -970,6 +987,7 @@ class DatasetRegistry:
             "counts": self.counts(),
             "empty_by_design": {n: self._notes[n] for n in self._collections
                                 if not self._collections[n]},
+            "curated_absent_by_design": self.curated_absent_by_design(),
             "notice": SIMULATION_NOTICE,
         }
 
