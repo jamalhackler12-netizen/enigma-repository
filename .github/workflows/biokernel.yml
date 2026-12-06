@@ -1,0 +1,76 @@
+name: biokernel
+
+# Scoped to biokernel/ so it never fires on Engine-only changes, and so the
+# Engine's own workflow stays independent of this one.
+on:
+  push:
+    paths: ["biokernel/**", ".github/workflows/biokernel.yml"]
+  pull_request:
+    paths: ["biokernel/**", ".github/workflows/biokernel.yml"]
+
+jobs:
+  suite:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: pip install numpy pytest biopython
+      - name: Suite
+        working-directory: biokernel
+        run: python -m pytest tests/ -q
+
+      - name: Manifest is current
+        # A stale manifest is worse than none: it is the file other agents parse
+        # instead of reading the code. Regenerating it must be a no-op.
+        working-directory: biokernel
+        run: |
+          cp HANDOFF.json /tmp/committed.json
+          python3 make_handoff.py > /dev/null
+          python3 - <<'PY'
+          import json
+          a = json.load(open('/tmp/committed.json'))
+          b = json.load(open('HANDOFF.json'))
+          volatile = {'generated_at_utc', 'tests', 'ingestion'}
+          a = {k: v for k, v in a.items() if k not in volatile}
+          b = {k: v for k, v in b.items() if k not in volatile}
+          if a != b:
+              changed = sorted(k for k in set(a) | set(b) if a.get(k) != b.get(k))
+              raise SystemExit(
+                  "HANDOFF.json is stale; run make_handoff.py and commit. "
+                  f"Differing keys: {changed}")
+          print("manifest is current")
+          PY
+
+      - name: GenBank parses without warnings
+        working-directory: biokernel
+        run: |
+          python3 -W error::UserWarning - <<'PY'
+          import warnings; warnings.simplefilter("error")
+          from Bio import SeqIO
+          recs = list(SeqIO.parse("enigma_engine/assets/hallmark_cds_grch38.gb", "genbank"))
+          assert len(recs) == 12, len(recs)
+          assert sum(len(r.seq) for r in recs) == 38775
+          assert all(len(r.seq) % 3 == 0 for r in recs)
+          print(f"{len(recs)} records, no parser warnings")
+          PY
+
+  coverage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install numpy pytest biopython coverage
+      - name: Measure against the floor
+        # Floor sits just below the measured baseline of 91.6%, so the number
+        # can only go up. Raise it when it does; never lower it to pass.
+        working-directory: biokernel
+        run: |
+          python -m coverage run --source=enigma_engine -m pytest tests/ -q
+          python -m coverage report --precision=1 --fail-under=90

@@ -639,3 +639,47 @@ def test_status_reports_runs_and_scope():
     assert st["completed_runs"] == 1
     assert st["enforcing_circumference"] is True
     assert st["circumference"] == PAPER_CIRCUMFERENCE.name
+
+
+# --------------------------------------------------------------------------- #
+# Frontier / catalog coherence
+# --------------------------------------------------------------------------- #
+
+def test_every_frontier_term_is_a_catalog_subject_heading():
+    """The ingestion frontier may not drift past the catalogued papers' own ground.
+
+    AGENTS.md and HANDOFF.md both claim the 20 literature_subject terms are the
+    catalog's own subject headings. That claim held only because someone kept it
+    true by hand, and hand-kept claims in this repo have now failed twice. The
+    frontier decides what an unattended weekly task will go and fetch, so it is
+    the last place to rely on care.
+    """
+    terms = set(PAPER_CIRCUMFERENCE.members("literature_subject"))
+    headings = set(ATLAS_CATALOG.subject_terms())
+    stray = sorted(terms - headings)
+    assert not stray, (
+        "these frontier terms are not subject headings of any catalogued work, "
+        f"so ingestion could reach past the papers: {stray}")
+
+
+def test_the_frontier_is_deliberately_narrower_than_the_catalog():
+    """Not every heading is a frontier term, and the gap is a choice.
+
+    Eight headings are held back: the generic machine-learning vocabulary, which
+    would pull in the whole field; a bare 'pam', which is too broad to bound a
+    search; and 'long range arena' and 'recurrent neural network', which belong
+    to the sequence-model paper's benchmark rather than to any biology. If this
+    test fails because the sets now match, check that a term was added to the
+    frontier on purpose and not by reflex.
+    """
+    terms = set(PAPER_CIRCUMFERENCE.members("literature_subject"))
+    headings = set(ATLAS_CATALOG.subject_terms())
+    held_back = headings - terms
+    assert held_back, "the frontier now covers every heading; was that intended?"
+    assert {"machine learning", "deep learning", "artificial intelligence"} <= held_back
+    assert "pam" in held_back
+
+
+def test_frontier_provenance_is_declared():
+    source = PAPER_CIRCUMFERENCE.kind_source("literature_subject")
+    assert "catalog" in source.lower()
