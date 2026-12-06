@@ -5,7 +5,7 @@ papers). Everything is simulation for teaching and research planning, under
 AGENTS.md rule 11: no wet-lab protocol, reagent or dose appears anywhere, and
 modelled activities are labelled as model output.
 
-**All tests pass from a clean extract.** The count is not written here on purpose: it is in `HANDOFF.json` under `tests.summary`, computed by `make_handoff.py`. A hardcoded figure in prose drifts the moment a test is added, which is exactly how this document came to claim 161 when the suite had 173.
+**All tests pass from a clean extract.** The count is deliberately not written here: it lives in `HANDOFF.json` under `tests.summary`, computed by `make_handoff.py`. A figure transcribed into prose goes stale the moment a test is added, and this document carried a stale one in five places before `test_docs_assert_no_hardcoded_test_count` started failing the build over it.
 
 ## Files
 
@@ -230,5 +230,5 @@ Two seams are open on your side, and I did not guess at them:
 ## Running the tests
 
 ```
-python -m pytest tests/ -q        # 161 passed
+python -m pytest tests/ -q        # count in HANDOFF.json (tests.summary)
 ```

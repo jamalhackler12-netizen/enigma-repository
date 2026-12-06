@@ -57,6 +57,7 @@ import numpy as np
 
 __all__ = [
     "SIMULATION_NOTICE",
+    "ENGINE_SCORER_NAMES",
     "Tier",
     "TIER_WEIGHTS",
     "PAM_FAMILIES",
@@ -539,13 +540,35 @@ def _fallback_guide_score(protospacer: str, pam: str, nuclease: str, spec: Dict[
     return float(min(1.0, max(0.0, score / 1.2)))
 
 
+#: Function names probed on `enigma_engine.crispr` for the Engine's own guide
+#: scorer, in order. A fixed private tuple made this seam hard to close from
+#: outside, so the list is public and can be extended at runtime, and the
+#: environment variable ENIGMA_CRISPR_SCORER takes precedence over all of it.
+ENGINE_SCORER_NAMES: List[str] = [
+    "score_guide", "guide_score", "guide_efficiency", "score",
+    "rank_guide", "on_target_score",
+]
+
+
+def _candidate_scorer_names() -> List[str]:
+    override = os.environ.get("ENIGMA_CRISPR_SCORER", "").strip()
+    if override:
+        return [override] + [n for n in ENGINE_SCORER_NAMES if n != override]
+    return list(ENGINE_SCORER_NAMES)
+
+
 def _engine_guide_score(protospacer: str, pam: str, nuclease: str) -> Optional[float]:
-    """Use the engine's own crispr scorer when this module sits inside the package."""
+    """Use the engine's own crispr scorer when this module sits inside the package.
+
+    Probes `ENGINE_SCORER_NAMES` in order; set ENIGMA_CRISPR_SCORER to try a
+    name that is not on that list first. Returns None when nothing matches, and
+    the caller falls back to the documented heuristic rather than failing.
+    """
     try:
         from . import crispr  # type: ignore
     except Exception:
         return None
-    for fn_name in ("score_guide", "guide_score"):
+    for fn_name in _candidate_scorer_names():
         fn = getattr(crispr, fn_name, None)
         if callable(fn):
             try:

@@ -2,7 +2,7 @@
  "manifest_version": "1.0",
  "package": "enigma_engine biokernel",
  "package_version": "1.3.0",
- "generated_at_utc": "2026-12-06T03:42:13Z",
+ "generated_at_utc": "2026-12-06T03:47:41Z",
  "notice": "Simulation for teaching and research planning. Simulated-tier activities are model output, not measurements. No wet-lab protocol, reagent or dose is given.",
  "schemas": {
   "nuclease_sequence_activity": {
@@ -543,6 +543,24 @@
   "static_frontier": "gene_symbol (idempotent; re-running ingests nothing)",
   "ledger_policy": "append-only JSON Lines; never edited, truncated or reordered. The copy in this repo is a snapshot."
  },
+ "field_contract": {
+  "version_source": "enigma_engine.__version__, or package_version here",
+  "provenance_tier_size_key": "n",
+  "provenance_shape": "{tier: {n, sources, mean_activity, pam_families}}",
+  "registry_provenance_shape": "{collection: {n, scale, note, tiers, sources, value_range, direction}}",
+  "ledger_line_types": [
+   "item",
+   "run_start",
+   "run_end",
+   "refused",
+   "failed"
+  ],
+  "ledger_record_key": "content_sha256",
+  "ledger_dedup_note": "Only lines with type == 'item' are records. run_start and run_end are run markers and must not be counted as records.",
+  "empty_collection_key": "registry_empty_by_design",
+  "absent_curated_tier_key": "registry_curated_absent_by_design",
+  "no_cli": "This package ships no __main__; there is no audit subcommand. ingest_runner.py is the only entry point."
+ },
  "assets": {
   "hallmark_cds_grch38.fasta": {
    "bytes": 40622,
@@ -562,8 +580,8 @@
   }
  },
  "tests": {
-  "passed": true,
-  "summary": "175 passed in 3.58s"
+  "passed": false,
+  "summary": "1 failed, 182 passed in 3.87s"
  },
  "interlock": {
   "genome_py_validation": {

@@ -425,3 +425,139 @@ def test_registry_summary_lists_empty_by_design():
     assert "prime_edit" in s["empty_by_design"]
     assert s["total_records"] == len(reg)
     assert set(s["collections"]) == {"off_target", "base_edit", "prime_edit", "detection"}
+
+
+# --------------------------------------------------------------------------- #
+# Documentation invariants
+# --------------------------------------------------------------------------- #
+
+def test_docs_assert_no_hardcoded_test_count():
+    """No prose file may state a test count.
+
+    This exists because discipline failed. A stale "161 tests" survived in five
+    separate locations across three files; two review passes each found some and
+    missed others, and one fix searched for "161 tests" while the surviving line
+    read "161 passed". The count belongs in HANDOFF.json, which is computed. A
+    machine check is the only thing that holds this invariant, so here it is.
+    """
+    import pathlib
+    import re
+
+    root = pathlib.Path(__file__).resolve().parent.parent
+    pattern = re.compile(r"\d{2,}\s*(?:passed|tests\b)", re.IGNORECASE)
+    offenders = []
+    for md in sorted(root.glob("*.md")) + sorted(root.glob("*/*.md")):
+        for lineno, line in enumerate(md.read_text(encoding="utf-8").splitlines(), 1):
+            if pattern.search(line):
+                offenders.append(f"{md.relative_to(root)}:{lineno}: {line.strip()[:70]}")
+    assert not offenders, (
+        "prose must not state a test count; read HANDOFF.json tests.summary instead:\n"
+        + "\n".join(offenders))
+
+
+def test_docs_point_at_the_computed_manifest():
+    """The redirect has to actually be there, or the rule above just deletes information."""
+    import pathlib
+
+    root = pathlib.Path(__file__).resolve().parent.parent
+    for name in ("README-biokernel.md", "AGENTS.md", "HANDOFF.md"):
+        text = (root / name).read_text(encoding="utf-8")
+        assert "HANDOFF.json" in text, f"{name} does not point at the manifest"
+
+
+# --------------------------------------------------------------------------- #
+# Supplied tier loader
+# --------------------------------------------------------------------------- #
+
+def _measured_csv(tmp, rows=None):
+    import csv as _csv
+    import os as _os
+    path = _os.path.join(tmp, "measured.csv")
+    good = "ACGTACGTACGTACGTACGT"
+    rows = rows or [("GRRCR", "GTAA", good, 812.5), ("ADRRK", "GTAT", good, 640.0),
+                    ("NSMEK", "GTAA", good, 3.2), ("SWEAR", "GTAC", good, 410.0)]
+    with open(path, "w", newline="", encoding="utf-8") as fh:
+        w = _csv.writer(fh)
+        w.writerow(["variant", "pam", "spacer", "enrichment"])
+        for r in rows:
+            w.writerow(list(r))
+    return path
+
+
+def test_supplied_loader_lands_rows_in_the_supplied_tier_only():
+    from enigma_engine.biosupplied import ColumnMap, load_supplied_activity
+    with tempfile.TemporaryDirectory() as d:
+        ds, rep = load_supplied_activity(
+            _measured_csv(d),
+            ColumnMap(activity="enrichment", pam="pam", variant="variant",
+                      protospacer="spacer"),
+            scale="log10_then_minmax")
+    assert rep.accepted == 4 and rep.refused == 0
+    assert all(r.tier == Tier.SUPPLIED for r in ds)
+    assert not any(r.tier == Tier.CURATED for r in ds)
+    assert all(r.units == "measured_rescaled" for r in ds)
+
+
+def test_supplied_loader_refuses_to_rescale_silently():
+    """Measured values rarely arrive on 0-1; guessing the transform corrupts them."""
+    from enigma_engine.biosupplied import ColumnMap, load_supplied_activity
+    with tempfile.TemporaryDirectory() as d:
+        path = _measured_csv(d)
+        with pytest.raises(ValueError, match=r"outside \[0, 1\]"):
+            load_supplied_activity(path, ColumnMap(activity="enrichment"),
+                                   scale="already_unit")
+        with pytest.raises(ValueError, match="positive divisor"):
+            load_supplied_activity(path, ColumnMap(activity="enrichment"), scale="divide")
+        with pytest.raises(ValueError, match="unknown scale"):
+            load_supplied_activity(path, ColumnMap(activity="enrichment"), scale="vibes")
+
+
+def test_supplied_loader_fails_loudly_on_a_mistyped_column():
+    from enigma_engine.biosupplied import ColumnMap, load_supplied_activity
+    with tempfile.TemporaryDirectory() as d:
+        with pytest.raises(ValueError, match="columns absent"):
+            load_supplied_activity(_measured_csv(d), ColumnMap(activity="enrichmnt"),
+                                   scale="minmax")
+
+
+def test_supplied_loader_keeps_the_raw_value_for_audit():
+    from enigma_engine.biosupplied import ColumnMap, load_supplied_activity
+    with tempfile.TemporaryDirectory() as d:
+        ds, rep = load_supplied_activity(
+            _measured_csv(d),
+            ColumnMap(activity="enrichment", pam="pam", variant="variant",
+                      protospacer="spacer"),
+            scale="minmax")
+    raws = sorted(float(r.meta["raw_activity"]) for r in ds)
+    assert raws == [3.2, 410.0, 640.0, 812.5]
+    assert rep.activity_range_in == (3.2, 812.5)
+    assert rep.activity_range_out == (0.0, 1.0)
+
+
+def test_supplied_loader_refuses_a_bad_row_and_keeps_the_rest():
+    from enigma_engine.biosupplied import ColumnMap, load_supplied_activity
+    good = "ACGTACGTACGTACGTACGT"
+    rows = [("GRRCR", "GTAA", good, 812.5), ("BAD", "GTAA", "ACGTNNNN", 99.0),
+            ("ADRRK", "GTAT", good, 640.0)]
+    with tempfile.TemporaryDirectory() as d:
+        ds, rep = load_supplied_activity(
+            _measured_csv(d, rows),
+            ColumnMap(activity="enrichment", pam="pam", variant="variant",
+                      protospacer="spacer"),
+            scale="minmax")
+    assert rep.accepted == 2 and rep.refused == 1
+    assert "non-ACGT" in rep.refusals[0][1]
+
+
+def test_supplied_loader_expands_bare_residues_to_library_positions():
+    from enigma_engine.biokernel import SLUGCAS9_LIBRARY_POSITIONS
+    from enigma_engine.biosupplied import ColumnMap, load_supplied_activity
+    with tempfile.TemporaryDirectory() as d:
+        ds, _ = load_supplied_activity(
+            _measured_csv(d),
+            ColumnMap(activity="enrichment", pam="pam", variant="variant",
+                      protospacer="spacer"),
+            scale="minmax")
+    tags = {r.variant for r in ds}
+    assert any(f"G{SLUGCAS9_LIBRARY_POSITIONS[0]}" in t for t in tags)
+    assert all(t.count("/") == len(SLUGCAS9_LIBRARY_POSITIONS) - 1 for t in tags)

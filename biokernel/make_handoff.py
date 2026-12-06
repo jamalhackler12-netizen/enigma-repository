@@ -188,6 +188,28 @@ def main():
                               "reordered. The copy in this repo is a snapshot."),
         },
 
+        # Field names a consumer would otherwise have to guess. The NDI session
+        # lost two probes to exactly this: it looked for a tier size under
+        # "rows" when it is reported as "n", and for a ledger key named
+        # "content_hash" when it is "content_sha256". Publishing the contract is
+        # cheaper than every consumer rediscovering it.
+        "field_contract": {
+            "version_source": "enigma_engine.__version__, or package_version here",
+            "provenance_tier_size_key": "n",
+            "provenance_shape": "{tier: {n, sources, mean_activity, pam_families}}",
+            "registry_provenance_shape":
+                "{collection: {n, scale, note, tiers, sources, value_range, direction}}",
+            "ledger_line_types": ["item", "run_start", "run_end", "refused", "failed"],
+            "ledger_record_key": "content_sha256",
+            "ledger_dedup_note":
+                "Only lines with type == 'item' are records. run_start and run_end "
+                "are run markers and must not be counted as records.",
+            "empty_collection_key": "registry_empty_by_design",
+            "absent_curated_tier_key": "registry_curated_absent_by_design",
+            "no_cli": "This package ships no __main__; there is no audit subcommand. "
+                      "ingest_runner.py is the only entry point.",
+        },
+
         "assets": assets,
         "tests": test_state,
 
