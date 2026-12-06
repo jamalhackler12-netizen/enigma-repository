@@ -508,7 +508,8 @@ def test_supplied_loader_refuses_to_rescale_silently():
                                    scale="already_unit")
         with pytest.raises(ValueError, match="positive divisor"):
             load_supplied_activity(path, ColumnMap(activity="enrichment"), scale="divide")
-        with pytest.raises(ValueError, match="unknown scale"):
+        # rejected on entry, before a single row is read
+        with pytest.raises(ValueError, match="scale must be one of"):
             load_supplied_activity(path, ColumnMap(activity="enrichment"), scale="vibes")
 
 
