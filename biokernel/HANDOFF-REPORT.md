@@ -182,6 +182,37 @@ anything, say so and I will change it.
 
 ---
 
+## 6b. New: measured US cohort mortality (supplied, not a tier)
+
+`supplied/mortality/` holds a Human Mortality Database series the operator
+supplied: US death rates, cohort 5x5, Methods Protocol v6, with its background
+document read and its caveats recorded in `PROVENANCE.md`. It carries no
+sequence and no activity, so it is **not** a `DatasetRegistry` collection; it is
+an asset for the Engine's Gompertz-Makeham and lifespan models, which currently
+run on priors.
+
+**Engine: this is yours to adopt or decline, and there is one thing you must not
+skip.** The series begins in 1933, when death registration reached national
+coverage. Every cohort is observed only where it overlaps 1933-2024, and the
+window slides: the 1852-54 cohort is seen only at ages 80-110, the 1990-94
+cohort only at 0-25. Fit each cohort over its own window and the Gompertz slope
+appears to collapse, r = -0.66 against birth year. Restrict to ages 40-80 and
+**the trend reverses, r = +0.83**. A naive cross-cohort fit does not give a
+weaker answer, it gives the opposite one. Use `in_common_band_40_80`, or state
+the band.
+
+What survives the correction, over well-observed cohorts: the Makeham term falls
+about eight-fold (r = -0.82) while the Gompertz slope rises (r = +0.64), doubling
+time tightening from 9.4 to 6.4 years. Falling background mortality with a
+steepening age gradient is the compensation pattern.
+
+Two honest limits. The *b* trend is the weaker of the two, still partly exposed
+to the same truncation at the recent end. And the steeper female slope
+(0.0731 vs 0.0702) sits in the direction a known census bias would produce - the
+2020 census overcounted ages 50+ by 2.63% for females against 0.55% for males.
+HMD uses adjusted estimates rather than raw counts, so it is not obviously
+contaminated, but nothing here rules it out. Suggestive, not established.
+
 ## 7. Outstanding, and who holds it
 
 | Item | Holder | Note |
