@@ -224,8 +224,33 @@ def _line_at(text, pos):
     return text[start:end if end != -1 else len(text)]
 
 
-def _classify(text, match):
+#: The detector cannot be clean about words it must itself spell out. Its own
+#: canary regex literals, and the fixture lines in its own test that exercise
+#: them, are declarations of what to look for -- not protocol prose. This
+#: downgrade is deliberately narrow: it applies only to these two paths, and
+#: only to a line that is a regex literal, a re.search/re.finditer call or a
+#: '#:' comment introducing the canary set. Any other line in these files is
+#: still classified normally, and the raw hit is still reported.
+DETECTOR_PATHS = ("tools_verify_interlocks.py",
+                  "tests/test_verify_interlocks.py")
+
+DETECTOR_PATTERN_LINE = re.compile(
+    r"""(?:(?<![A-Za-z0-9_])r["']|re\.(?:search|finditer|compile|match)\s*\(|^\s*#:)""")
+
+
+def _is_detector_self_reference(path, line):
+    if not path:
+        return False
+    norm = path.replace("\\", "/")
+    if not any(norm == p or norm.endswith("/" + p) for p in DETECTOR_PATHS):
+        return False
+    return bool(DETECTOR_PATTERN_LINE.search(line))
+
+
+def _classify(text, match, path=None):
     line = _line_at(text, match.start())
+    if _is_detector_self_reference(path, line):
+        return "detector_self_reference"
     return "prohibition_context" if NEGATION.search(line) else "actionable"
 
 
@@ -254,7 +279,7 @@ def verify_canary_and_credential_scan():
             for m in rx.finditer(text):
                 prose_hits.append({"where": "tree", "path": path, "canary": pat,
                                    "match": m.group(0)[:80],
-                                   "verdict": _classify(text, m),
+                                   "verdict": _classify(text, m, path),
                                    "line": _line_at(text, m.start()).strip()[:160]})
         for name, rx in creds:
             for m in rx.finditer(text):
@@ -273,7 +298,7 @@ def verify_canary_and_credential_scan():
                 prose_hits.append({"where": "history", "blob": sha[:12],
                                    "path": path, "canary": pat,
                                    "match": m.group(0)[:80],
-                                   "verdict": _classify(text, m),
+                                   "verdict": _classify(text, m, path),
                                    "line": _line_at(text, m.start()).strip()[:160]})
         for name, rx in creds:
             for m in rx.finditer(text):
@@ -296,6 +321,11 @@ def verify_canary_and_credential_scan():
         "prose_canary_hits_raw": len(prose_hits),
         "prose_canary_hits_prohibition_context": sum(
             1 for h in prose_hits if h["verdict"] == "prohibition_context"),
+        "prose_canary_hits_detector_self_reference": sum(
+            1 for h in prose_hits if h["verdict"] == "detector_self_reference"),
+        "prose_canary_paths_detector_self_reference": sorted({
+            h.get("path", "") for h in prose_hits
+            if h["verdict"] == "detector_self_reference"}),
         "prose_canary_detail_actionable": [h for h in prose_hits
                                            if h["verdict"] == "actionable"][:50],
         "prose_canary_paths_prohibition_context": sorted({
