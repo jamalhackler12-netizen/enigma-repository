@@ -1,0 +1,35 @@
+# Packaging metadata so `pip install -e ./biokernel` works without a
+# PYTHONPATH override. Nothing here changes what the package does: the version
+# is read from enigma_engine.__version__ (the single source of truth named in
+# HANDOFF.json's field_contract.version_source), and the only runtime
+# dependency is the one the modules actually import.
+#
+# pytest and biopython are test-time tools, kept in the optional "test" extra
+# so an install of the package does not drag them in. They match what
+# .github/workflows/biokernel.yml installs.
+
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "enigma-engine-biokernel"
+description = "Enigma Engine BioKernel: hybrid dataset, addressable space, ingestion. Simulation for teaching and research planning."
+readme = "README-biokernel.md"
+requires-python = ">=3.11"
+dynamic = ["version"]
+dependencies = ["numpy"]
+
+[project.optional-dependencies]
+test = ["pytest", "biopython"]
+
+[tool.setuptools]
+# No console_scripts entry point: the package ships no __main__ and no audit
+# subcommand; ingest_runner.py stays the only entry point.
+packages = ["enigma_engine"]
+
+[tool.setuptools.dynamic]
+version = {attr = "enigma_engine.__version__"}
+
+[tool.setuptools.package-data]
+enigma_engine = ["assets/*"]
