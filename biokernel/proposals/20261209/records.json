@@ -1,0 +1,38 @@
+{
+ "off-target prediction": [
+  {
+   "doi": "10.1038/nmeth.4278",
+   "title": "CIRCLE-seq: a highly sensitive in vitro screen for genome-wide CRISPR-Cas9 nuclease off-targets",
+   "venue": "Nature Methods",
+   "year": 2017,
+   "pmid": "28459458"
+  }
+ ],
+ "base editing": [
+  {
+   "doi": "10.1038/s41467-025-65200-5",
+   "title": "Deep learning models simultaneously trained on multiple datasets improve base-editing activity prediction",
+   "venue": "Nature Communications",
+   "year": 2025,
+   "pmid": "41203686",
+   "accession": "PRJNA1321836"
+  }
+ ],
+ "guide rna design": [
+  {
+   "doi": "10.1038/s41467-025-59947-0",
+   "title": "Robust prediction of synthetic gRNA activity and cryptic DNA repair by disentangling cellular CRISPR cleavage outcomes",
+   "venue": "Nature Communications",
+   "year": 2025
+  }
+ ],
+ "prime editing": [
+  {
+   "doi": "10.1038/s41587-022-01613-7",
+   "title": "Predicting prime editing efficiency and product purity by deep learning",
+   "venue": "Nature Biotechnology",
+   "year": 2023,
+   "pmid": "36646933"
+  }
+ ]
+}
