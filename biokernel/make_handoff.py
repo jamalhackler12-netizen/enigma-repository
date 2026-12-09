@@ -27,6 +27,42 @@ from enigma_engine.bioingest import IngestionEngine             # noqa: E402
 
 LEDGER = os.path.join(HERE, "ledger", "ingest.jsonl")
 
+# The manifest is read by other agents and diffed in CI, so it must not carry
+# whoever's checkout it happened to be generated in. The engine's status()
+# reports the absolute ledger path it opened, which is correct for the engine
+# and machine-specific for the manifest; it is normalized here, in the
+# reporting layer, rather than in the engine.
+REPO_ROOT = os.path.dirname(HERE)
+
+
+def repo_relative(path):
+    """Path relative to the repository root, with forward slashes.
+
+    Falls back to a path relative to this package when the file sits outside
+    the repository, and to the path as given when no relative form exists.
+    """
+    for base in (REPO_ROOT, HERE):
+        try:
+            rel = os.path.relpath(os.path.abspath(path), base)
+        except ValueError:          # different drive on Windows
+            continue
+        if not rel.startswith(os.pardir):
+            return rel.replace(os.sep, "/")
+    return path
+
+
+def normalized_status(eng):
+    """eng.status() with the ledger path made repository-relative.
+
+    Every other key, including ledger_bytes, the ledger_counts block and
+    last_run, is passed through untouched; the field_contract keys that name
+    them are unaffected.
+    """
+    status = dict(eng.status())
+    if isinstance(status.get("ledger"), str):
+        status["ledger"] = repo_relative(status["ledger"])
+    return status
+
 
 def sha256(path):
     h = hashlib.sha256()
@@ -179,7 +215,8 @@ def main():
             # The Engine session hit exactly this and reported "0 bytes, 0 items".
             "ledger_present_in_this_checkout": os.path.exists(LEDGER),
             "ledger_absent_is_expected_in_a_clone": True,
-            "status": eng.status(),
+            "status": normalized_status(eng),
+            "ledger_path_is_repo_relative": True,
             "sequence_lengths_bp": {k: len(v) for k, v in eng.sequences().items()},
             "total_real_bp": sum(len(v) for v in eng.sequences().values()),
             "growing_frontier": "literature_subject",
