@@ -1,0 +1,26 @@
+{
+ "prime editing": [
+  {
+   "doi": "10.1038/s41587-022-01613-7",
+   "title": "Predicting prime editing efficiency and product purity by deep learning",
+   "venue": "Nature Biotechnology",
+   "pmid": "36646933"
+  },
+  {
+   "doi": "10.1038/s41587-024-02268-2",
+   "title": "Machine learning prediction of prime editing efficiency across diverse chromatin contexts",
+   "venue": "Nature Biotechnology",
+   "accession": "PRJNA1025026"
+  }
+ ],
+ "base editing": [
+  {
+   "doi": "10.1038/s41467-025-65200-5",
+   "title": "Deep learning models simultaneously trained on multiple datasets improve base-editing activity prediction",
+   "venue": "Nature Communications",
+   "year": 2025,
+   "pmid": "41203686",
+   "accession": "PRJNA1321836"
+  }
+ ]
+}
